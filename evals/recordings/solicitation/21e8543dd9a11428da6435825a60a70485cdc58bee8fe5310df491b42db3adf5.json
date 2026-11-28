@@ -1,0 +1,11 @@
+{
+  "key": "21e8543dd9a11428da6435825a60a70485cdc58bee8fe5310df491b42db3adf5",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "response": {
+    "text": "{\"solicitation_number\":{\"value\":\"FN1625-26\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"5. SOLICITATION NUMBER: FN1625-26\"},\"reason\":null},\"notice_type\":{\"value\":\"solicitation\",\"citation\":{\"page\":3,\"source\":\"text\",\"quote\":\"This solicitation is\"},\"reason\":null},\"agency\":{\"value\":\"Department of Justice\",\"citation\":{\"page\":2,\"source\":\"text\",\"quote\":\"UNICOR, is a wholly-owned Government Corporation within the Department\\nTDLINE: of Justice\"},\"reason\":null},\"naics_code\":{\"value\":\"337214\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"10. THIS ACQUISITION IS NAICS:: 337214\"},\"reason\":null},\"set_aside\":{\"value\":\"NONE\",\"citation\":{\"page\":3,\"source\":\"text\",\"quote\":\"UNRESTRICTED and may result in multiple awards for one Firm Fixed Price,\"},\"reason\":null},\"response_due_date\":{\"value\":\"2026-09-30\",\"citation\":{\"page\":4,\"source\":\"text\",\"quote\":\"Offer closing date is September 30, 2026, 2026 by 2:00PM EST.\"},\"reason\":null},\"place_of_performance_state\":{\"value\":\"PA\",\"citation\":{\"page\":2,\"source\":\"text\",\"quote\":\"FCC Allenwood, PA\"},\"reason\":null},\"title\":{\"value\":\"Lounge Seating\",\"citation\":{\"page\":2,\"source\":\"text\",\"quote\":\"FN1625-26  Lounge Seating\"},\"reason\":null}}",
+    "input_tokens": 78564,
+    "output_tokens": 1229,
+    "model": "claude-opus-5-5"
+  }
+}

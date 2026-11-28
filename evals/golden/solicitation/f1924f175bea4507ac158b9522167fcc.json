@@ -11,7 +11,7 @@
   "notice_type": {
     "value": null,
     "citation": null,
-    "reason": "only a standard form title and clause boilerplate"
+    "reason": "only a standard form title, a checked method-of-solicitation box and clause boilerplate"
   },
   "agency": {
     "value": null,
@@ -19,9 +19,13 @@
     "reason": "issuer printed only as an abbreviation (DLA Maritime Puget Sound); the full name appears only in a provision's address list"
   },
   "naics_code": {
-    "value": null,
-    "citation": null,
-    "reason": "not printed (SF 1449 NAICS block has no value in the text)"
+    "value": "337215",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "10naics: 337215"
+    },
+    "reason": null
   },
   "set_aside": {
     "value": "SBA",
@@ -33,9 +37,13 @@
     "reason": null
   },
   "response_due_date": {
-    "value": null,
-    "citation": null,
-    "reason": "not printed (SF 1449 block 8 has no value in the text)"
+    "value": "2026-11-17",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "08offerduedate: 17 Nov 2026"
+    },
+    "reason": null
   },
   "place_of_performance_state": {
     "value": "WA",

@@ -1,6 +1,6 @@
 # doc-intake-pipeline
 
-Reads receipts and invoices (scanned or photographed images, or PDFs) and returns their key fields as structured data, with every value pointing to where it was found, and anything it is unsure of flagged for a person instead of guessed.
+Reads receipts and invoices (scanned or photographed images, or PDFs, including what was typed into a fillable PDF form) and returns their key fields as structured data, with every value pointing to where it was found, and anything it is unsure of flagged for a person instead of guessed.
 
 <!-- A bare attachment link is what GitHub renders as a video player (demo/README.md). -->
 <!-- markdownlint-disable-next-line MD034 -->
@@ -68,11 +68,11 @@ On US federal contract notices from SAM.gov, as published (number, notice type, 
 <!-- eval-summary:solicitation:start (written by `uv run poe eval --suite solicitation --update-readme`) -->
 Measured on 17 public US federal contract notices, 136 values in all (solicitation_number, notice_type, agency, naics_code, set_aside, response_due_date, place_of_performance_state, title):
 
-- **134 of 136 correct.**
-- **78 accepted automatically**, 2 of them wrong.
-- **0 sent to a person to check**, none of them wrong.
-- **58 left empty**, with the reason.
-- **$1.60 for the whole set**, about $0.09 per notice.
+- **133 of 136 correct.**
+- **87 accepted automatically**, 2 of them wrong.
+- **1 sent to a person to check**, 1 of them wrong.
+- **48 left empty**, with the reason.
+- **$1.91 for the whole set**, about $0.11 per notice.
 <!-- eval-summary:solicitation:end -->
 
 These are real attachments of furniture notices (solicitations, sources sought, presolicitations), many fields of which are legitimately empty: a sources sought notice often states no set-aside, and a statement of work has no due date ([how the set was chosen](docs/DATA.md#sam-gov-solicitation-golden-set-solicitation-pack-70)).

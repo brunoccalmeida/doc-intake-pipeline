@@ -6,16 +6,20 @@ The choice is made per page, so a PDF mixing typed and scanned pages works,
 and each page records where its text came from.
 
 The text is kept as read: citations (``docs/ARCHITECTURE.md`` D1) quote it
-literally, so the only change is ``\\r\\n`` to ``\\n``. Error messages name the
-file, never its content (AGENTS.md invariant 6).
+literally, so the only change is ``\\r\\n`` to ``\\n``. A fillable PDF's filled
+form fields, which are not in the text layer, follow its page's text under a
+``Form fields:`` heading, one ``label: value`` line each (D27, issue #96).
+Error messages name the file, never its content (AGENTS.md invariant 6).
 """
 
 import hashlib
 import io
+from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Literal, Self
 
 import pypdfium2 as pdfium
+import pypdfium2.raw as pdfium_c
 import tesserocr
 from PIL import Image, ImageDraw
 from pydantic import Field, model_validator
@@ -143,19 +147,32 @@ def _read_pdf(path: Path, tessdata_dir: Path) -> list[PageText]:
     pages: list[PageText] = []
     try:
         with pdfium.PdfDocument(path) as pdf:  # closing it closes its pages too
+            # "shall be called right after document construction, before
+            # getting document length or page handles" (pypdfium2 5.x,
+            # PdfDocument.init_forms). formenv stays None without a form.
+            pdf.init_forms()
+            form = pdf.formenv
             for index in range(len(pdf)):
                 page = pdf[index]
                 text = _normalize(page.get_textpage().get_text_bounded())
+                fields = _form_fields(form, page) if form is not None else ""
                 if text.strip():
-                    pages.append(
-                        PageText(number=index + 1, text=text, source="text_layer", image=None)
-                    )
-                else:
-                    image = page.render(scale=OCR_DPI / 72).to_pil()
                     pages.append(
                         PageText(
                             number=index + 1,
-                            text=_ocr(image, tessdata_dir),
+                            text=text + fields,
+                            source="text_layer",
+                            image=None,
+                        )
+                    )
+                else:
+                    # Without the form layer: its values already reach the
+                    # model as text, and a scan's image stays what it was.
+                    image = page.render(scale=OCR_DPI / 72, may_draw_forms=False).to_pil()
+                    pages.append(
+                        PageText(
+                            number=index + 1,
+                            text=_ocr(image, tessdata_dir) + fields,
                             source="ocr",
                             image=_png(image),
                         )
@@ -163,6 +180,83 @@ def _read_pdf(path: Path, tessdata_dir: Path) -> list[PageText]:
     except pdfium.PdfiumError as error:
         raise UnreadableDocumentError(f"{path.name}: not a readable PDF ({error})") from error
     return pages
+
+
+# Field types whose value is something typed or chosen (PDFium, fpdf_formfill.h).
+# Push buttons hold no value; signatures are out of scope (issue #96).
+_VALUE_FIELDS = frozenset(
+    {
+        pdfium_c.FPDF_FORMFIELD_TEXTFIELD,
+        pdfium_c.FPDF_FORMFIELD_COMBOBOX,
+        pdfium_c.FPDF_FORMFIELD_LISTBOX,
+    }
+)
+_CHOICE_BOXES = frozenset({pdfium_c.FPDF_FORMFIELD_CHECKBOX, pdfium_c.FPDF_FORMFIELD_RADIOBUTTON})
+# A widget neither displayed nor printed: no reader of the page sees its value.
+_NOT_SHOWN = pdfium_c.FPDF_ANNOT_FLAG_HIDDEN | pdfium_c.FPDF_ANNOT_FLAG_NOVIEW
+
+
+def _form_fields(form: pdfium.PdfFormEnv, page: pdfium.PdfPage) -> str:
+    """The page's filled form fields as ``label: value`` lines, after a heading.
+
+    A fillable form (AcroForm) holds what was typed as field values, which are
+    not in the page's text layer (issue #96). The label is the field's
+    alternate name (its tooltip, usually the printed box label), else its
+    name. Empty fields, unchecked boxes and hidden widgets add nothing. Empty
+    string when nothing is filled.
+    """
+    lines: list[str] = []
+    for index in range(pdfium_c.FPDFPage_GetAnnotCount(page)):
+        annot = pdfium_c.FPDFPage_GetAnnot(page, index)
+        if not annot:
+            continue
+        try:
+            if pdfium_c.FPDFAnnot_GetSubtype(annot) != pdfium_c.FPDF_ANNOT_WIDGET:
+                continue
+            if pdfium_c.FPDFAnnot_GetFlags(annot) & _NOT_SHOWN:
+                continue
+            kind = pdfium_c.FPDFAnnot_GetFormFieldType(form, annot)
+            if kind in _CHOICE_BOXES:
+                if not pdfium_c.FPDFAnnot_IsChecked(form, annot):
+                    continue
+            elif kind not in _VALUE_FIELDS:
+                continue
+            name = _field_string(pdfium_c.FPDFAnnot_GetFormFieldName, form, annot)
+            value = _field_string(pdfium_c.FPDFAnnot_GetFormFieldValue, form, annot)
+            if not value.strip():
+                continue
+            label = _field_string(pdfium_c.FPDFAnnot_GetFormFieldAlternateName, form, annot)
+            lines.append(f"{label or name}: {_line_breaks(value)}")
+        finally:
+            pdfium_c.FPDFPage_CloseAnnot(annot)
+    return "\n\nForm fields:\n" + "\n".join(lines) if lines else ""
+
+
+type _FieldStringGetter = Callable[
+    [pdfium.PdfFormEnv, pdfium_c.FPDF_ANNOTATION, pdfium_c.WcharBuffer | None, int], int
+]
+
+
+def _field_string(
+    getter: _FieldStringGetter, form: pdfium.PdfFormEnv, annot: pdfium_c.FPDF_ANNOTATION
+) -> str:
+    # fpdf_annot.h: the string is UTF-16LE and the return value "the length of
+    # the string value in bytes, including the 2-byte null terminator"; 0 on
+    # error, 2 for an empty string. Called once for the length, once to fill.
+    # A malformed string drops its bad characters, as the text layer does
+    # (pypdfium2's get_text_bounded, errors="ignore"), instead of raising an
+    # error that is not an IngestError and would stop a whole folder run.
+    length = getter(form, annot, None, 0)
+    if length <= 2:
+        return ""
+    buffer = (pdfium_c.FPDF_WCHAR * (length // 2))()
+    getter(form, annot, buffer, length)
+    return bytes(buffer)[: length - 2].decode("utf-16-le", errors="ignore")
+
+
+def _line_breaks(value: str) -> str:
+    """A text field value with the text layer's single line break, ``\\n``."""
+    return value.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def _open_image(path: Path) -> tuple[Image.Image, PageImage]:

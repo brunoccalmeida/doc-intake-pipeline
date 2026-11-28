@@ -91,8 +91,9 @@ select = ["E", "W", "F", "I", "UP", "B", "SIM", "C4", "PTH", "PT", "N", "S", "TI
 "tests/**" = ["S101"]
 # The one package allowed to import vendor SDKs (see banned-api above).
 "src/doc_intake/providers/**" = ["TID251"]
-# N802: stubs copy the third-party library's own method names (tesserocr's CamelCase).
-"typings/**" = ["N802"]
+# N801/N802: stubs copy the third-party library's own names (tesserocr's
+# CamelCase methods, PDFium's FPDF_ANNOTATION handle type).
+"typings/**" = ["N801", "N802"]
 
 [tool.pyright]
 typeCheckingMode = "strict"

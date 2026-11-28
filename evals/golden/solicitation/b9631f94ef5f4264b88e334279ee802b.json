@@ -1,42 +1,74 @@
 {
   "solicitation_number": {
-    "value": null,
-    "citation": null,
-    "reason": "not printed; SF 1449 blocks are blank"
+    "value": "FN1625-26",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "5. SOLICITATION NUMBER: FN1625-26"
+    },
+    "reason": null
   },
   "notice_type": {
-    "value": null,
-    "citation": null,
-    "reason": "not stated; blank SF 1449, no method of solicitation filled in"
+    "value": "solicitation",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "This solicitation is"
+    },
+    "reason": null
   },
   "agency": {
-    "value": null,
-    "citation": null,
-    "reason": "not printed; the SF 1449 issued-by block is empty"
+    "value": "Federal Prison Industries",
+    "citation": {
+      "page": 2,
+      "source": "text",
+      "quote": "Federal Prison Industries (FPI), which operates under the trade name"
+    },
+    "reason": null
   },
   "naics_code": {
-    "value": null,
-    "citation": null,
-    "reason": "not printed; NAICS block is blank"
+    "value": "337214",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "10. THIS ACQUISITION IS NAICS:: 337214"
+    },
+    "reason": null
   },
   "set_aside": {
-    "value": null,
-    "citation": null,
-    "reason": "set-aside not stated in the text; only SF 1449 box labels"
+    "value": "NONE",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "UNRESTRICTED and may result in multiple awards"
+    },
+    "reason": null
   },
   "response_due_date": {
-    "value": null,
-    "citation": null,
-    "reason": "not printed; offer due date block is blank"
+    "value": "2026-09-30",
+    "citation": {
+      "page": 4,
+      "source": "text",
+      "quote": "Offer closing date is September 30, 2026"
+    },
+    "reason": null
   },
   "place_of_performance_state": {
-    "value": null,
-    "citation": null,
-    "reason": "not printed"
+    "value": "PA",
+    "citation": {
+      "page": 2,
+      "source": "text",
+      "quote": "FCC Allenwood, PA"
+    },
+    "reason": null
   },
   "title": {
-    "value": null,
-    "citation": null,
-    "reason": "not printed"
+    "value": "Lounge Seating",
+    "citation": {
+      "page": 2,
+      "source": "text",
+      "quote": "FN1625-26  Lounge Seating"
+    },
+    "reason": null
   }
 }
