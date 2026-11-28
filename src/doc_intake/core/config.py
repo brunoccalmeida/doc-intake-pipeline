@@ -53,6 +53,9 @@ class Settings(BaseSettings):
     # An "ant auth login" profile, the alternative to a stored Anthropic key
     # for local runs (docs/ARCHITECTURE.md D13). Blank counts as unset.
     anthropic_profile: str | None = None
+    # A personal SAM.gov API key: only "uv run poe fetch-sam-golden --search"
+    # uses it, to list candidate solicitations (#70); the extraction never does.
+    sam_api_key: SecretStr | None = None
     # Retries after the first call when the answer fails validation.
     max_retries: Annotated[int, Field(ge=0)] = 2
     # A client's acceptance policy ("uv run poe calibrate"): image-read values

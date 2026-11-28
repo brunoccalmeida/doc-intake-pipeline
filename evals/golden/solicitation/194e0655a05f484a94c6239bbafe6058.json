@@ -1,0 +1,58 @@
+{
+  "solicitation_number": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "notice_type": {
+    "value": "presolicitation",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "THIS IS A PRESOLICITATION NOTICE ONLY"
+    },
+    "reason": null
+  },
+  "agency": {
+    "value": "Defense Commissary Agency",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "The Defense Commissary Agency (DeCA) is seeking"
+    },
+    "reason": null
+  },
+  "naics_code": {
+    "value": "337215",
+    "citation": {
+      "page": 2,
+      "source": "text",
+      "quote": "NAICS Code: 337215"
+    },
+    "reason": null
+  },
+  "set_aside": {
+    "value": "NONE",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "Award: Full and Open"
+    },
+    "reason": null
+  },
+  "response_due_date": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed (only the solicitation's expected posting date)"
+  },
+  "place_of_performance_state": {
+    "value": null,
+    "citation": null,
+    "reason": "several locations, CONUS and overseas; no single state"
+  },
+  "title": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  }
+}

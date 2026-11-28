@@ -1,0 +1,70 @@
+{
+  "solicitation_number": {
+    "value": "140A0127Q0056",
+    "citation": {
+      "page": 15,
+      "source": "text",
+      "quote": "Quote in Response to 140A0127Q0056"
+    },
+    "reason": null
+  },
+  "notice_type": {
+    "value": "solicitation",
+    "citation": {
+      "page": 4,
+      "source": "text",
+      "quote": "This is a combined synopsis/solicitation"
+    },
+    "reason": null
+  },
+  "agency": {
+    "value": null,
+    "citation": null,
+    "reason": "issuer printed only as an abbreviation (BIA, SF 1449 block 9)"
+  },
+  "naics_code": {
+    "value": "337214",
+    "citation": {
+      "page": 4,
+      "source": "text",
+      "quote": "The NAICS code for this requirement is 337214"
+    },
+    "reason": null
+  },
+  "set_aside": {
+    "value": "ISBEE",
+    "citation": {
+      "page": 4,
+      "source": "text",
+      "quote": "This requirement is set-aside 100% for Indian Small Business Economic Enterprises (ISBEEs)."
+    },
+    "reason": null
+  },
+  "response_due_date": {
+    "value": "2026-12-16",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "12/16/2026 1700 CS"
+    },
+    "reason": null
+  },
+  "place_of_performance_state": {
+    "value": "ND",
+    "citation": {
+      "page": 4,
+      "source": "text",
+      "quote": "Devils Lake, North Dakota 58301"
+    },
+    "reason": null
+  },
+  "title": {
+    "value": "Classroom Training Tables & Chairs for OJS IPA ATC",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "Classroom Training Tables & Chairs for OJS IPA ATC"
+    },
+    "reason": null
+  }
+}

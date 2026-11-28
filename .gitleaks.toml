@@ -17,11 +17,12 @@ useDefault = true
 # "key" is still reported.
 #
 # Each directory of committed recordings is listed by name (the FATURA eval
-# recordings came with #69). A new one is added here on purpose, not matched by
-# a wildcard, so widening this exception stays a reviewed change.
+# recordings came with #69, the SAM.gov solicitation ones with #70). A new one is
+# added here on purpose, not matched by a wildcard, so widening this exception
+# stays a reviewed change.
 [[allowlists]]
 description = "SHA-256 cache keys in committed recordings"
 targetRules = ["generic-api-key"]
 condition = "AND"
-paths = ['''^(demo/recordings|evals/recordings/fatura)/[0-9a-f]{64}\.json$''']
+paths = ['''^(demo/recordings|evals/recordings/fatura|evals/recordings/solicitation)/[0-9a-f]{64}\.json$''']
 regexes = ['''^[0-9a-f]{64}$''']

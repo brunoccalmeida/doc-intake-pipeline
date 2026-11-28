@@ -85,8 +85,9 @@ def run_eval[S: BaseModel](
     provider_name: str,
     max_retries: int = 2,
     accept: Mapping[str, frozenset[str]] | None = None,
+    document_suffix: str = ".jpg",
 ) -> EvalRun:
-    """Score ``<id>.jpg`` against ``<id>.json`` in ``golden_dir`` for every id."""
+    """Score ``<id><document_suffix>`` against ``<id>.json`` in ``golden_dir`` for every id."""
     scores: list[DocumentScore] = []
     entries: list[RunLogEntry] = []
     from_image: dict[str, frozenset[str]] = {}
@@ -95,7 +96,9 @@ def run_eval[S: BaseModel](
             (golden_dir / f"{document_id}.json").read_text(encoding="utf-8")
         )
         try:
-            document = ingest(golden_dir / f"{document_id}.jpg", tessdata_dir=tessdata_dir)
+            document = ingest(
+                golden_dir / f"{document_id}{document_suffix}", tessdata_dir=tessdata_dir
+            )
         except OcrDataMissingError:
             raise
         except IngestError as error:

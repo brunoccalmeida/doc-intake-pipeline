@@ -175,6 +175,7 @@ def _page_images(document: Document) -> tuple[ImageInput, ...]:
             label=f"Image of page {page.number}:",
             media_type=page.image.media_type,
             data=page.image.data,
+            digest=page.image.digest,
         )
         for page in document.pages
         if page.image is not None

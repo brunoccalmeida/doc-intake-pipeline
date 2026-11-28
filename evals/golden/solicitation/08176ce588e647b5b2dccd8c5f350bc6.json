@@ -1,0 +1,62 @@
+{
+  "solicitation_number": {
+    "value": "140A2327Q0314",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "The solicitation, 140A2327Q0314,"
+    },
+    "reason": null
+  },
+  "notice_type": {
+    "value": "presolicitation",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "SYNOPSIS OF PROPOSED CONTRACT ACTION"
+    },
+    "reason": null
+  },
+  "agency": {
+    "value": "Bureau of Indian Education",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "Bureau of Indian Education"
+    },
+    "reason": null
+  },
+  "naics_code": {
+    "value": "337127",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "The NAICS code is 337127"
+    },
+    "reason": null
+  },
+  "set_aside": {
+    "value": "ISBEE",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "solicited as an Indian Small Business Economic Enterprises (ISBEE)"
+    },
+    "reason": null
+  },
+  "response_due_date": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed (only the solicitation's expected posting date)"
+  },
+  "place_of_performance_state": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "title": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  }
+}

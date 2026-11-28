@@ -1,0 +1,46 @@
+{
+  "solicitation_number": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "notice_type": {
+    "value": null,
+    "citation": null,
+    "reason": "not stated; salient characteristics only"
+  },
+  "agency": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed; the document is a specification with no issuer statement"
+  },
+  "naics_code": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "set_aside": {
+    "value": null,
+    "citation": null,
+    "reason": "set-aside not stated in the text"
+  },
+  "response_due_date": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "place_of_performance_state": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "title": {
+    "value": "Heavy-Duty ESD Mobile Workstations",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "Salient Characteristics: Heavy-Duty ESD Mobile Workstations"
+    },
+    "reason": null
+  }
+}

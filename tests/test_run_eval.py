@@ -13,7 +13,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from doc_intake.core.config import Settings
 from doc_intake.core.ingest import OcrDataMissingError
@@ -192,6 +192,30 @@ def test_an_unreadable_document_is_scored_failed_without_calling_the_provider(
         "failed",
         ["EmptyDocumentError"],
     )
+
+
+def test_the_document_suffix_picks_a_pdf_golden_document(tmp_path: Path) -> None:
+    # The solicitation set is PDFs as published (#70); the default stays .jpg.
+    write_golden(tmp_path, "X1")
+    page = Image.new("RGB", (800, 300), "white")
+    ImageDraw.Draw(page).text((40, 100), "ACME JALAN MAJU", fill="black", font_size=48)
+    page.save(tmp_path / "X1.pdf")
+    provider = ScriptedProvider(json.dumps({}))
+
+    run = run_eval(
+        ["X1"],
+        RECEIPT,
+        provider,
+        golden_dir=tmp_path,
+        tessdata_dir=SETTINGS.tessdata_dir,
+        run_id="run-1",
+        provider_name="scripted",
+        document_suffix=".pdf",
+    )
+
+    [score] = run.scores
+    assert score.error != "UnreadableDocumentError"
+    assert "ACME" in provider.requests[0].prompt
 
 
 def test_missing_ocr_data_stops_the_run_instead_of_scoring_a_failure(tmp_path: Path) -> None:

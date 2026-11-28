@@ -1,0 +1,66 @@
+{
+  "solicitation_number": {
+    "value": "PR16232076",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "Request for Quotations (RFQ) PR16232076"
+    },
+    "reason": null
+  },
+  "notice_type": {
+    "value": "solicitation",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "Request for Quotations (RFQ)"
+    },
+    "reason": null
+  },
+  "agency": {
+    "value": "Embassy of the United States of America",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "Embassy of the United States of America"
+    },
+    "reason": null
+  },
+  "naics_code": {
+    "value": "337127",
+    "citation": {
+      "page": 20,
+      "source": "text",
+      "quote": "is 337127"
+    },
+    "reason": null
+  },
+  "set_aside": {
+    "value": null,
+    "citation": null,
+    "reason": "set-aside not stated in the text"
+  },
+  "response_due_date": {
+    "value": "2026-09-21",
+    "citation": {
+      "page": 5,
+      "source": "text",
+      "quote": "Quotations must be submitted no later than September 21, 2026 at 15:00 hrs."
+    },
+    "reason": null
+  },
+  "place_of_performance_state": {
+    "value": null,
+    "citation": null,
+    "reason": "outside the US (Santiago, Chile)"
+  },
+  "title": {
+    "value": "Cafeteria Furnishing modernization project",
+    "citation": {
+      "page": 8,
+      "source": "text",
+      "quote": "SCOPE OF WORK (SOW) - Cafeteria Furnishing modernization project."
+    },
+    "reason": null
+  }
+}

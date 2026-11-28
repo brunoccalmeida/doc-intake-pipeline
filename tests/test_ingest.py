@@ -5,6 +5,7 @@ with a text layer is written by hand, and images are drawn with Pillow, so a
 scanned page is an image whose words only OCR can recover.
 """
 
+import hashlib
 import io
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from doc_intake.core.ingest import (
     UnreadableDocumentError,
     UnsupportedFileTypeError,
     ingest,
+    pixel_digest,
 )
 
 PNG_PAGE = PageImage(media_type="image/png", data=b"\x89PNG\r\n\x1a\n")
@@ -392,3 +394,35 @@ def test_oversized_image_is_unreadable(tmp_path: Path, monkeypatch: pytest.Monke
 
     with pytest.raises(UnreadableDocumentError, match=r"huge\.png"):
         ingest(image, tessdata_dir=tmp_path)
+
+
+def test_a_rendered_page_is_identified_by_its_pixels_not_its_png_bytes(
+    tmp_path: Path, tessdata_dir: Path
+) -> None:
+    # PNG compression differs by platform (Pillow bundles zlib-ng on Windows,
+    # zlib on Linux: same pixels, other bytes), and the eval's recording key
+    # hashes each image: a key that followed the bytes would not replay in CI (#70).
+    scanned = tmp_path / "scanned.pdf"
+    draw_text("TOTAL 12.50 CASH").save(scanned, resolution=150.0)
+
+    page = ingest(scanned, tessdata_dir=tessdata_dir).pages[0]
+
+    assert page.image is not None
+    with Image.open(io.BytesIO(page.image.data)) as rendered:
+        recompressed = io.BytesIO()
+        rendered.save(recompressed, format="PNG", compress_level=1)
+    with Image.open(recompressed) as other:
+        assert page.image.digest == pixel_digest(other)
+    assert recompressed.getvalue() != page.image.data
+
+
+def test_a_file_image_is_identified_by_its_own_bytes(tmp_path: Path, tessdata_dir: Path) -> None:
+    # The file is sent as it is, so its bytes are stable: the digest every
+    # recorded receipt and invoice key was built on.
+    image = tmp_path / "receipt.jpg"
+    draw_text("TOTAL 12.50 CASH").save(image)
+
+    page = ingest(image, tessdata_dir=tessdata_dir).pages[0]
+
+    assert page.image is not None
+    assert page.image.digest == hashlib.sha256(image.read_bytes()).hexdigest()

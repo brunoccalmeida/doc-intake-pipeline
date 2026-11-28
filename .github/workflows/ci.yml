@@ -171,13 +171,17 @@ jobs:
         if: ${{ !cancelled() }}
         run: uv run poe eval --suite fatura
 
+      - name: Run the solicitation eval
+        if: ${{ !cancelled() }}
+        run: uv run poe eval --suite solicitation
+
       # The report holds ids, field names and outcomes only (evals/report.py),
       # so it can be public. Published even when the gate fails: that is when
       # it is needed.
       - name: Publish the report as the job summary
         if: ${{ !cancelled() }}
         run: |
-          for report in .cache/eval/report.md .cache/eval/report-fatura.md; do
+          for report in .cache/eval/report.md .cache/eval/report-fatura.md .cache/eval/report-solicitation.md; do
             if [ -f "$report" ]; then
               cat "$report" >> "$GITHUB_STEP_SUMMARY"
             fi
@@ -191,6 +195,7 @@ jobs:
           path: |
             .cache/eval/report.md
             .cache/eval/report-fatura.md
+            .cache/eval/report-solicitation.md
           if-no-files-found: warn
 
   # The delivery kit and client repositories install the core's wheel from a

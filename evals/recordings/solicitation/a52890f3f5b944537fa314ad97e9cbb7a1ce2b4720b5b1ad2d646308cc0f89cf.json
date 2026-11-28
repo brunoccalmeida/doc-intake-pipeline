@@ -1,0 +1,11 @@
+{
+  "key": "a52890f3f5b944537fa314ad97e9cbb7a1ce2b4720b5b1ad2d646308cc0f89cf",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "response": {
+    "text": "{\"solicitation_number\":{\"value\":null,\"citation\":null,\"reason\":\"No solicitation or notice number is printed in the document.\"},\"notice_type\":{\"value\":\"presolicitation\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"THIS IS A PRESOLICITATION NOTICE ONLY\"},\"reason\":null},\"agency\":{\"value\":\"Defense Commissary Agency\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"The Defense Commissary Agency (DeCA) is seeking qualified, experienced sources\"},\"reason\":null},\"naics_code\":{\"value\":\"337215\",\"citation\":{\"page\":2,\"source\":\"text\",\"quote\":\"NAICS Code: 337215 – Showcase, Partition, Shelving, and Locker Manufacturing\"},\"reason\":null},\"set_aside\":{\"value\":\"NONE\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"Award: Full and Open - Firm Fixed Price (FFP)\"},\"reason\":null},\"response_due_date\":{\"value\":null,\"citation\":null,\"reason\":\"No response due date is printed; only the anticipated solicitation posting date is given.\"},\"place_of_performance_state\":{\"value\":null,\"citation\":null,\"reason\":\"Work is performed at multiple locations across several states and overseas.\"},\"title\":{\"value\":null,\"citation\":null,\"reason\":\"No title is printed after a label or as a heading.\"}}",
+    "input_tokens": 5885,
+    "output_tokens": 464,
+    "model": "claude-opus-5-5"
+  }
+}

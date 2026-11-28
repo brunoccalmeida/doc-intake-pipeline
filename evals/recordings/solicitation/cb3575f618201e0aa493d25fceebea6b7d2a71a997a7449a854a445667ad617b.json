@@ -1,0 +1,11 @@
+{
+  "key": "cb3575f618201e0aa493d25fceebea6b7d2a71a997a7449a854a445667ad617b",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "response": {
+    "text": "{\"solicitation_number\":{\"value\":null,\"citation\":null,\"reason\":\"No RFQ or solicitation number is printed; only the NSN is shown.\"},\"notice_type\":{\"value\":\"solicitation\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"REQUEST FOR QUOTATION (RFQ)\"},\"reason\":null},\"agency\":{\"value\":\"General Services Administration\",\"citation\":{\"page\":3,\"source\":\"text\",\"quote\":\"General Services Administration/Direct Demand\"},\"reason\":null},\"naics_code\":{\"value\":\"337214\",\"citation\":{\"page\":3,\"source\":\"text\",\"quote\":\"___X___ NAICS assigned 337214: Office Furniture (except Wood) Manufacturing.\"},\"reason\":null},\"set_aside\":{\"value\":\"NONE\",\"citation\":{\"page\":3,\"source\":\"text\",\"quote\":\"___X___ This RFQ is not set aside.\"},\"reason\":null},\"response_due_date\":{\"value\":null,\"citation\":null,\"reason\":\"No response due date is printed.\"},\"place_of_performance_state\":{\"value\":null,\"citation\":null,\"reason\":\"The ultimate consignee is Germany, a location outside the US; Atlanta GA is only a consolidation point.\"},\"title\":{\"value\":\"DESK, FLAT TOP\",\"citation\":{\"page\":18,\"source\":\"text\",\"quote\":\"DESK, FLAT TOP\"},\"reason\":null}}",
+    "input_tokens": 24882,
+    "output_tokens": 458,
+    "model": "claude-opus-5-5"
+  }
+}

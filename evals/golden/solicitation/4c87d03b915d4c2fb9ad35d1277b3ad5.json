@@ -1,0 +1,74 @@
+{
+  "solicitation_number": {
+    "value": "140A2327Q0314",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "140A2327Q0314"
+    },
+    "reason": null
+  },
+  "notice_type": {
+    "value": "solicitation",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "This is a combined synopsis/solicitation"
+    },
+    "reason": null
+  },
+  "agency": {
+    "value": "Department of the Interior",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "The Department of the Interior (DOI)"
+    },
+    "reason": null
+  },
+  "naics_code": {
+    "value": "337127",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "NAICS Code 337127"
+    },
+    "reason": null
+  },
+  "set_aside": {
+    "value": "ISBEE",
+    "citation": {
+      "page": 11,
+      "source": "text",
+      "quote": "This solicitation is a set-aside for ISBEE"
+    },
+    "reason": null
+  },
+  "response_due_date": {
+    "value": "2026-12-24",
+    "citation": {
+      "page": 11,
+      "source": "text",
+      "quote": "due no later than 16:00 CST on December 24, 2026"
+    },
+    "reason": null
+  },
+  "place_of_performance_state": {
+    "value": "NM",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "Albuquerque, NM 87105"
+    },
+    "reason": null
+  },
+  "title": {
+    "value": "Classroom Furniture Replacement",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "Classroom Furniture Replacement"
+    },
+    "reason": null
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "solicitation_number": {
+    "value": "36C78627Q0020",
+    "citation": {
+      "page": 2,
+      "source": "text",
+      "quote": "Solicitation number 36C78627Q0020"
+    },
+    "reason": null
+  },
+  "notice_type": {
+    "value": "solicitation",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "Combined Synopsis/Solicitation"
+    },
+    "reason": null
+  },
+  "agency": {
+    "value": "Department of Veterans Affairs",
+    "citation": {
+      "page": 2,
+      "source": "text",
+      "quote": "The Department of Veterans Affairs, National Cemetery Administration (NCA)"
+    },
+    "reason": null
+  },
+  "naics_code": {
+    "value": "337211",
+    "citation": {
+      "page": 2,
+      "source": "text",
+      "quote": "The NAICS code for this procurement is 337211"
+    },
+    "reason": null
+  },
+  "set_aside": {
+    "value": "SBA",
+    "citation": {
+      "page": 2,
+      "source": "text",
+      "quote": "This acquisition is set aside for small business concerns."
+    },
+    "reason": null
+  },
+  "response_due_date": {
+    "value": "2026-11-19",
+    "citation": {
+      "page": 7,
+      "source": "text",
+      "quote": "Quotes are due to the Contracting Officer no later than November 19, 2026"
+    },
+    "reason": null
+  },
+  "place_of_performance_state": {
+    "value": "WA",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "Kent, WA 98042."
+    },
+    "reason": null
+  },
+  "title": {
+    "value": "Furniture Tahoma National Cemetery",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "Furniture Tahoma National Cemetery"
+    },
+    "reason": null
+  }
+}

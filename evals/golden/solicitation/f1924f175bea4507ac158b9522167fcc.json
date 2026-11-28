@@ -1,0 +1,58 @@
+{
+  "solicitation_number": {
+    "value": "SPMYM227Q0050",
+    "citation": {
+      "page": 2,
+      "source": "text",
+      "quote": "SPMYM227Q0050"
+    },
+    "reason": null
+  },
+  "notice_type": {
+    "value": null,
+    "citation": null,
+    "reason": "only a standard form title and clause boilerplate"
+  },
+  "agency": {
+    "value": null,
+    "citation": null,
+    "reason": "issuer printed only as an abbreviation (DLA Maritime Puget Sound); the full name appears only in a provision's address list"
+  },
+  "naics_code": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed (SF 1449 NAICS block has no value in the text)"
+  },
+  "set_aside": {
+    "value": "SBA",
+    "citation": {
+      "page": 17,
+      "source": "text",
+      "quote": "[X] (18)\n(i) 52.219-6, Notice of Total Small Business Set-Aside"
+    },
+    "reason": null
+  },
+  "response_due_date": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed (SF 1449 block 8 has no value in the text)"
+  },
+  "place_of_performance_state": {
+    "value": "WA",
+    "citation": {
+      "page": 10,
+      "source": "text",
+      "quote": "SILVERDALE, WA 98315"
+    },
+    "reason": null
+  },
+  "title": {
+    "value": "GEAR LOCKER",
+    "citation": {
+      "page": 2,
+      "source": "text",
+      "quote": "GEAR LOCKER"
+    },
+    "reason": null
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "solicitation_number": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "notice_type": {
+    "value": "sources_sought",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "This Market Survey/Sources Sought Notice is an announcement for planning purposes only."
+    },
+    "reason": null
+  },
+  "agency": {
+    "value": "U.S. Army Corps of Engineers",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "The U.S. Army Corps of Engineers (USACE) Louisville District is"
+    },
+    "reason": null
+  },
+  "naics_code": {
+    "value": null,
+    "citation": null,
+    "reason": "two NAICS codes stated for the same action"
+  },
+  "set_aside": {
+    "value": null,
+    "citation": null,
+    "reason": "set-aside not stated in the text"
+  },
+  "response_due_date": {
+    "value": "2026-11-24",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "Responses are due NLT 1:00 PM on 24 November 2026."
+    },
+    "reason": null
+  },
+  "place_of_performance_state": {
+    "value": null,
+    "citation": null,
+    "reason": "outside the US (Naval Air Facility Atsugi, Japan)"
+  },
+  "title": {
+    "value": null,
+    "citation": null,
+    "reason": "no title printed"
+  }
+}
