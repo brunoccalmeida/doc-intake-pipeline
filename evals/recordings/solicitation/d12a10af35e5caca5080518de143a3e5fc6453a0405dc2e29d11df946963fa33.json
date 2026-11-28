@@ -1,0 +1,11 @@
+{
+  "key": "d12a10af35e5caca5080518de143a3e5fc6453a0405dc2e29d11df946963fa33",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "response": {
+    "text": "{\"solicitation_number\":{\"value\":\"PR16232076\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"Subject: Request for Quotations (RFQ) PR16232076 Cafeteria Furnishing modernization\"},\"reason\":null},\"notice_type\":{\"value\":\"solicitation\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"Subject: Request for Quotations (RFQ) PR16232076\"},\"reason\":null},\"agency\":{\"value\":\"Embassy of the United States of America\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"Embassy of the United States of America\"},\"reason\":null},\"naics_code\":{\"value\":\"337127\",\"citation\":{\"page\":20,\"source\":\"text\",\"quote\":\"The North American Industry Classification System (NAICS) code for this acquisition \\nis 337127\"},\"reason\":null},\"set_aside\":{\"value\":null,\"citation\":null,\"reason\":\"The document does not state a set-aside or that the acquisition is unrestricted.\"},\"response_due_date\":{\"value\":\"2026-09-21\",\"citation\":{\"page\":2,\"source\":\"text\",\"quote\":\"by September 21, 2026, at or before 15:00 hrs\"},\"reason\":null},\"place_of_performance_state\":{\"value\":null,\"citation\":null,\"reason\":\"Work is performed in Santiago, Chile, outside the US.\"},\"title\":{\"value\":\"Cafeteria Furnishing modernization project\",\"citation\":{\"page\":8,\"source\":\"text\",\"quote\":\"SCOPE OF WORK (SOW) - Cafeteria Furnishing modernization project.\"},\"reason\":null}}",
+    "input_tokens": 33665,
+    "output_tokens": 523,
+    "model": "claude-opus-5-5"
+  }
+}

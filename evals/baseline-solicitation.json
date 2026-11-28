@@ -1,0 +1,23 @@
+{
+  "documents": 17,
+  "fields": {
+    "solicitation_number": 17,
+    "notice_type": 17,
+    "agency": 17,
+    "naics_code": 17,
+    "set_aside": 17,
+    "response_due_date": 17,
+    "place_of_performance_state": 17,
+    "title": 15
+  },
+  "wrong_accepted": {
+    "solicitation_number": 0,
+    "notice_type": 0,
+    "agency": 0,
+    "naics_code": 0,
+    "set_aside": 0,
+    "response_due_date": 0,
+    "place_of_performance_state": 0,
+    "title": 2
+  }
+}

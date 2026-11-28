@@ -1,0 +1,11 @@
+{
+  "key": "6ac6c23c3962b583aa68104643763a2966b767ebf0550d8b85054803d7a72cc1",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "response": {
+    "text": "{\"solicitation_number\":{\"value\":\"SPMYM227Q0050\",\"citation\":{\"page\":2,\"source\":\"text\",\"quote\":\"SPMYM227Q0050\"},\"reason\":null},\"notice_type\":{\"value\":null,\"citation\":null,\"reason\":\"The document does not describe itself as a particular notice type beyond standard form labels and clause boilerplate.\"},\"agency\":{\"value\":null,\"citation\":null,\"reason\":\"No issuing organization is printed in full as the notice's issuer; only abbreviations and clause references appear.\"},\"naics_code\":{\"value\":null,\"citation\":null,\"reason\":\"No NAICS code is printed for this acquisition.\"},\"set_aside\":{\"value\":\"SBA\",\"citation\":{\"page\":17,\"source\":\"text\",\"quote\":\"[X] (18)\\n(i) 52.219-6, Notice of Total Small Business Set-Aside (Nov 2020) (15 U.S.C. 644).\"},\"reason\":null},\"response_due_date\":{\"value\":null,\"citation\":null,\"reason\":\"No offer due date is printed in the document.\"},\"place_of_performance_state\":{\"value\":\"WA\",\"citation\":{\"page\":10,\"source\":\"text\",\"quote\":\"SILVERDALE, WA 98315\"},\"reason\":null},\"title\":{\"value\":\"GEAR LOCKER\",\"citation\":{\"page\":2,\"source\":\"text\",\"quote\":\"GEAR LOCKER\"},\"reason\":null}}",
+    "input_tokens": 71661,
+    "output_tokens": 769,
+    "model": "claude-opus-5-5"
+  }
+}

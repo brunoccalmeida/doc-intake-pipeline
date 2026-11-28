@@ -66,6 +66,13 @@ These invoices are generated from templates (clean pages, one date format), so t
 On US federal contract notices from SAM.gov, as published (number, notice type, agency, NAICS code, set-aside, response due date, state, title):
 
 <!-- eval-summary:solicitation:start (written by `uv run poe eval --suite solicitation --update-readme`) -->
+Measured on 17 public US federal contract notices, 136 values in all (solicitation_number, notice_type, agency, naics_code, set_aside, response_due_date, place_of_performance_state, title):
+
+- **134 of 136 correct.**
+- **78 accepted automatically**, 2 of them wrong.
+- **0 sent to a person to check**, none of them wrong.
+- **58 left empty**, with the reason.
+- **$1.60 for the whole set**, about $0.09 per notice.
 <!-- eval-summary:solicitation:end -->
 
 These are real attachments of furniture notices (solicitations, sources sought, presolicitations), many fields of which are legitimately empty: a sources sought notice often states no set-aside, and a statement of work has no due date ([how the set was chosen](docs/DATA.md#sam-gov-solicitation-golden-set-solicitation-pack-70)).

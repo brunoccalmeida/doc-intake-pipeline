@@ -9,9 +9,13 @@
     "reason": null
   },
   "notice_type": {
-    "value": null,
-    "citation": null,
-    "reason": "only a standard form title and clause boilerplate"
+    "value": "solicitation",
+    "citation": {
+      "page": 33,
+      "source": "text",
+      "quote": "Technical Questions – Solicitation \n36C26327Q0115"
+    },
+    "reason": null
   },
   "agency": {
     "value": "DEPARTMENT OF VETERANS AFFAIRS",
