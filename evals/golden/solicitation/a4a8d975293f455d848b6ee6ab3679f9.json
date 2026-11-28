@@ -1,0 +1,70 @@
+{
+  "solicitation_number": {
+    "value": "040ADV-27-R-0006",
+    "citation": {
+      "page": 26,
+      "source": "text",
+      "quote": "include the solicitation number 040ADV-27-R-0006"
+    },
+    "reason": null
+  },
+  "notice_type": {
+    "value": "solicitation",
+    "citation": {
+      "page": 23,
+      "source": "text",
+      "quote": "Section B and L of this RFP"
+    },
+    "reason": null
+  },
+  "agency": {
+    "value": "Government Publishing Office",
+    "citation": {
+      "page": 4,
+      "source": "text",
+      "quote": "The Government Publishing Office intends to issue"
+    },
+    "reason": null
+  },
+  "naics_code": {
+    "value": null,
+    "citation": null,
+    "reason": "NAICS code not printed (SF 1449 block 10 is blank)"
+  },
+  "set_aside": {
+    "value": "NONE",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "[8j UNRESTRICTED OR □ SET ASIDE"
+    },
+    "reason": null
+  },
+  "response_due_date": {
+    "value": "2026-12-18",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "Proposals due December 18, 2026 5PM EST"
+    },
+    "reason": null
+  },
+  "place_of_performance_state": {
+    "value": "DC",
+    "citation": {
+      "page": 7,
+      "source": "text",
+      "quote": "732 North Capitol Street, NW. Washington DC 20401"
+    },
+    "reason": null
+  },
+  "title": {
+    "value": "QCIM Shelving Supply & Installation",
+    "citation": {
+      "page": 4,
+      "source": "text",
+      "quote": "QCIM Shelving Supply & Installation Scope of Work (SOW)"
+    },
+    "reason": null
+  }
+}

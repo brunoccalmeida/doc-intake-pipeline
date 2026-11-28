@@ -12,9 +12,14 @@ from pydantic import BaseModel
 
 from doc_intake.packs.invoice import Invoice
 from doc_intake.packs.receipt import Receipt
+from doc_intake.packs.solicitation import Solicitation
 
 PACKS_DIR = Path(__file__).parent
-SCHEMAS: dict[str, type[BaseModel]] = {"invoice": Invoice, "receipt": Receipt}
+SCHEMAS: dict[str, type[BaseModel]] = {
+    "invoice": Invoice,
+    "receipt": Receipt,
+    "solicitation": Solicitation,
+}
 
 
 def snapshot_path(pack: str) -> Path:

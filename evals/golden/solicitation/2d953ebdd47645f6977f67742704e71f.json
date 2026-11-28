@@ -1,0 +1,62 @@
+{
+  "solicitation_number": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "notice_type": {
+    "value": "sources_sought",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "SOURCES SOUGHT ANNOUNCEMENT"
+    },
+    "reason": null
+  },
+  "agency": {
+    "value": "Department of the Navy",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "The Department of the Navy, Naval Air Warfare Center Training Systems Division"
+    },
+    "reason": null
+  },
+  "naics_code": {
+    "value": "337214",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "The applicable NAICS code for this requirement is 337214"
+    },
+    "reason": null
+  },
+  "set_aside": {
+    "value": null,
+    "citation": null,
+    "reason": "set-aside not stated in the text (to be determined)"
+  },
+  "response_due_date": {
+    "value": "2026-11-17",
+    "citation": {
+      "page": 2,
+      "source": "text",
+      "quote": "Submission due date is 17 November 2026"
+    },
+    "reason": null
+  },
+  "place_of_performance_state": {
+    "value": null,
+    "citation": null,
+    "reason": "delivery to sites in several states; no single state"
+  },
+  "title": {
+    "value": "FY27 East & West Coast Site Seating",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "FY27 East & West Coast Site Seating"
+    },
+    "reason": null
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "solicitation_number": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed; SF 1449 blocks are blank"
+  },
+  "notice_type": {
+    "value": null,
+    "citation": null,
+    "reason": "not stated; blank SF 1449, no method of solicitation filled in"
+  },
+  "agency": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed; the SF 1449 issued-by block is empty"
+  },
+  "naics_code": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed; NAICS block is blank"
+  },
+  "set_aside": {
+    "value": null,
+    "citation": null,
+    "reason": "set-aside not stated in the text; only SF 1449 box labels"
+  },
+  "response_due_date": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed; offer due date block is blank"
+  },
+  "place_of_performance_state": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "title": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  }
+}

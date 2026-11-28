@@ -1,0 +1,50 @@
+{
+  "solicitation_number": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed (statement of work only)"
+  },
+  "notice_type": {
+    "value": null,
+    "citation": null,
+    "reason": "not stated; a statement of work alone"
+  },
+  "agency": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed; the statement of work names only the delivery installation (Wright-Patterson Air Force Base)"
+  },
+  "naics_code": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "set_aside": {
+    "value": null,
+    "citation": null,
+    "reason": "set-aside not stated in the text"
+  },
+  "response_due_date": {
+    "value": null,
+    "citation": null,
+    "reason": "no due date printed"
+  },
+  "place_of_performance_state": {
+    "value": "OH",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "WPAFB, OH 45433."
+    },
+    "reason": null
+  },
+  "title": {
+    "value": "Child Development Center Child Care Furniture and Equipment",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "Child Development Center Child Care Furniture and Equipment"
+    },
+    "reason": null
+  }
+}

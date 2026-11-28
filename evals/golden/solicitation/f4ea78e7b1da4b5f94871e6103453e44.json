@@ -1,0 +1,66 @@
+{
+  "solicitation_number": {
+    "value": "36C26327Q0115",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "36C26327Q0115"
+    },
+    "reason": null
+  },
+  "notice_type": {
+    "value": null,
+    "citation": null,
+    "reason": "only a standard form title and clause boilerplate"
+  },
+  "agency": {
+    "value": "DEPARTMENT OF VETERANS AFFAIRS",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "DEPARTMENT OF VETERANS AFFAIRS"
+    },
+    "reason": null
+  },
+  "naics_code": {
+    "value": "337122",
+    "citation": {
+      "page": 6,
+      "source": "text",
+      "quote": "PRINCIPAL NAICS CODE: 337122"
+    },
+    "reason": null
+  },
+  "set_aside": {
+    "value": "SDVOSBC",
+    "citation": {
+      "page": 25,
+      "source": "text",
+      "quote": "shall be made to a certified SDVOSB"
+    },
+    "reason": null
+  },
+  "response_due_date": {
+    "value": "2026-11-24",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "11-24-2026"
+    },
+    "reason": null
+  },
+  "place_of_performance_state": {
+    "value": "MN",
+    "citation": {
+      "page": 6,
+      "source": "text",
+      "quote": "St. Cloud MN, 56303"
+    },
+    "reason": null
+  },
+  "title": {
+    "value": null,
+    "citation": null,
+    "reason": "no title printed under a title label or as a heading"
+  }
+}

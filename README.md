@@ -63,6 +63,13 @@ Measured on 20 public template-generated invoices, 180 values in all (number, da
 
 These invoices are generated from templates (clean pages, one date format), so they are easier than real ones: read this as "the invoice fields work", not as the accuracy to expect on your invoices ([why](docs/DATA.md#fatura-golden-set-invoice-pack-69)).
 
+On US federal contract notices from SAM.gov, as published (number, notice type, agency, NAICS code, set-aside, response due date, state, title):
+
+<!-- eval-summary:solicitation:start (written by `uv run poe eval --suite solicitation --update-readme`) -->
+<!-- eval-summary:solicitation:end -->
+
+These are real attachments of furniture notices (solicitations, sources sought, presolicitations), many fields of which are legitimately empty: a sources sought notice often states no set-aside, and a statement of work has no due date ([how the set was chosen](docs/DATA.md#sam-gov-solicitation-golden-set-solicitation-pack-70)).
+
 A wrong value should be caught by review, not reach you unchecked, so every change to the code is re-measured on these receipts and invoices and blocked if it gets more answers wrong or accepts a wrong value without review. Evidence: the full report of every run is in the eval job summary of the [CI runs on `main`](https://github.com/brunoccalmeida/doc-intake-pipeline/actions/workflows/ci.yml?query=branch%3Amain); how values are scored is in [How it is measured](docs/DEVELOPMENT.md#eval).
 
 ## What it does not do yet

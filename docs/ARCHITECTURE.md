@@ -516,3 +516,23 @@ O `AGENTS.md` manda falar com o usuário em português; a configuração `langua
 | Como se mantém | Item no `REVIEW.md`: o revisor aponta conteúdo de validade curta ou de uma área só que entre nesses arquivos | Uma regra sem verificação volta a ser descumprida; a revisão de cada missão é o ponto em que todo diff passa | julgamento próprio |
 | Ciclo de missão e contratos | Ficam no `AGENTS.md`, com os nomes das skills do plugin `mission` | O ciclo de missão vale em toda sessão, e o plugin lê a tabela de contratos das regras sempre carregadas | [README do plugin `mission`](https://github.com/brunoccalmeida/automation-template/blob/main/plugins/mission/README.md) |
 | `CLAUDE.md` | Só o import do `AGENTS.md` | Os ponteiros para arquitetura, produto e resumo já estão no `AGENTS.md`; repetidos, custavam contexto duas vezes | julgamento próprio |
+
+### D27. Pacote de licitações sobre editais públicos do SAM.gov (decidida na #70)
+
+Terceiro pacote, `solicitation`, medido em 17 anexos reais de editais federais dos EUA. O código está em `packs/solicitation/__init__.py`, `evals/solicitation.py`, `scripts/fetch_sam_golden.py` e na suíte `solicitation` de `evals/suites.py`. Fonte, regra de seleção e limites: [DATA.md](DATA.md#sam-gov-solicitation-golden-set-solicitation-pack-70).
+
+| Pergunta | Decisão | Por quê | Fonte |
+| --- | --- | --- | --- |
+| Rota dos dados | Só a API pública documentada (busca) e os links de anexo que ela devolve; conjunto baixado uma vez, fixado por SHA-256 num manifesto | A chave pessoal sem papel no SAM.gov dá 10 requisições por dia; os anexos não usam a chave. Os termos proíbem coleta automática fora das APIs | [Get Opportunities API](https://open.gsa.gov/api/get-opportunities-public-api/); [limites](https://open.gsa.gov/api/contract-awards/); sonda de 2026-11-28 |
+| Onde ficam | PDFs, gabarito e gravações **no repositório** (15 MB) | Obra do governo dos EUA não tem copyright; o CI não pode depender de o SAM.gov seguir servindo o anexo de um edital arquivado | [17 U.S.C. § 105](https://www.law.cornell.edu/uscode/text/17/105); decisão do usuário |
+| Seleção | Um PDF-base por edital, todos os tipos de edital, cinco códigos NAICS de móveis; fora DOCX/XLSX (#73), anexos com DD 2345 ou DD 254, documento marcado CUI e documento que nomeia pessoa do setor privado | Com só Solicitation e Combined sobravam 11 editais; o tipo de edital é campo, e os campos que um Sources Sought não tem testam a invariante 1 | medição na #70; decisões do usuário |
+| Campos | Número, tipo, órgão, NAICS, set-aside (código do SAM.gov), prazo, estado (código USPS) e título | Os do registro do edital no SAM.gov que um licitante lê primeiro. Tipo e set-aside como códigos fechados, estado como código: comparação exata sem ambiguidade de grafia. Fora: itens de linha (#73), id do SAM.gov (o documento não imprime), local abaixo do estado | issue #70; julgamento próprio |
+| Gabarito | Lido do texto que o pipeline extrai, pelas mesmas instruções do modelo, nunca dos metadados do SAM.gov | Metadado que o documento não traz seria valor sem evidência (invariante 1) | julgamento próprio |
+| Formulário SF 1449 | Rótulo de caixa (set-aside) não é evidência; só frase, valor preenchido ou marca de "marcado" no texto | O texto da página imprime todas as opções, marcadas ou não | achado da rotulagem |
+| CLI | Só no eval; o `--pack` dos scripts continua com recibo e fatura | Os scripts terminam o despacho em `case _: RECEIPT`: incluir o nome sem um `case` em cada um rodaria o pacote errado em silêncio. Entra com a #71, que o usa | julgamento próprio |
+
+**Limites:**
+
+- 2 dos 17 PDFs são SF 1449 preenchíveis: o que foi digitado nas caixas é valor de campo de formulário, fora do texto da página e de qualquer imagem enviada ao modelo. No `f1924f17` o número segue impresso no corpo, mas prazo, NAICS e set-aside saem `null`; no `b9631f94`, todos os campos. Ler campo de formulário é mudança do `ingest` (#96).
+- O título é o campo mais frouxo: muitos editais não rotulam um título, e o do gabarito é um cabeçalho.
+- 17 editais de um setor detectam regressão; não estimam a acurácia nos editais de um cliente (D21).

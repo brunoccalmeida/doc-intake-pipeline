@@ -1,0 +1,386 @@
+{
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "description": "Where a value was read: the page (numbered from 1), the source and the literal text.\n\nsource \"text\": the quote is copied from the page's text. source \"image\": the\nquote is the text as printed on the page image, used only where the page's\ntext misreads or misses it.",
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/$defs/QuoteSource"
+        },
+        "quote": {
+          "$ref": "#/$defs/NonBlankText"
+        }
+      },
+      "required": [
+        "page",
+        "source",
+        "quote"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ExtractedField_IsoDate_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IsoDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Citation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonBlankText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "citation",
+        "reason"
+      ],
+      "title": "ExtractedField[IsoDate]",
+      "type": "object"
+    },
+    "ExtractedField_NaicsCode_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NaicsCode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Citation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonBlankText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "citation",
+        "reason"
+      ],
+      "title": "ExtractedField[NaicsCode]",
+      "type": "object"
+    },
+    "ExtractedField_NoticeType_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NoticeType"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Citation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonBlankText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "citation",
+        "reason"
+      ],
+      "title": "ExtractedField[NoticeType]",
+      "type": "object"
+    },
+    "ExtractedField_SetAside_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SetAside"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Citation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonBlankText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "citation",
+        "reason"
+      ],
+      "title": "ExtractedField[SetAside]",
+      "type": "object"
+    },
+    "ExtractedField_StateCode_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StateCode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Citation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonBlankText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "citation",
+        "reason"
+      ],
+      "title": "ExtractedField[StateCode]",
+      "type": "object"
+    },
+    "ExtractedField_str_": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Citation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NonBlankText"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "citation",
+        "reason"
+      ],
+      "title": "ExtractedField[str]",
+      "type": "object"
+    },
+    "IsoDate": {
+      "format": "date",
+      "type": "string"
+    },
+    "NaicsCode": {
+      "pattern": "^\\d{6}$",
+      "type": "string"
+    },
+    "NonBlankText": {
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "NoticeType": {
+      "enum": [
+        "solicitation",
+        "presolicitation",
+        "sources_sought",
+        "amendment",
+        "justification"
+      ],
+      "type": "string"
+    },
+    "QuoteSource": {
+      "enum": [
+        "text",
+        "image"
+      ],
+      "type": "string"
+    },
+    "SetAside": {
+      "enum": [
+        "SBA",
+        "SBP",
+        "8A",
+        "8AN",
+        "HZC",
+        "HZS",
+        "SDVOSBC",
+        "SDVOSBS",
+        "WOSB",
+        "WOSBSS",
+        "EDWOSB",
+        "EDWOSBSS",
+        "LAS",
+        "IEE",
+        "ISBEE",
+        "BICiv",
+        "VSA",
+        "VSS",
+        "NONE"
+      ],
+      "type": "string"
+    },
+    "StateCode": {
+      "pattern": "^[A-Z]{2}$",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Fields of one contract notice document. Every field is either a value\ncited from the document or null with the reason it is missing; never a guess.",
+  "properties": {
+    "solicitation_number": {
+      "$ref": "#/$defs/ExtractedField_str_",
+      "description": "Solicitation or notice number as printed, without label."
+    },
+    "notice_type": {
+      "$ref": "#/$defs/ExtractedField_NoticeType_",
+      "description": "What the document says it is; null when it does not say."
+    },
+    "agency": {
+      "$ref": "#/$defs/ExtractedField_str_",
+      "description": "Highest organization printed in full as the notice's issuer."
+    },
+    "naics_code": {
+      "$ref": "#/$defs/ExtractedField_NaicsCode_",
+      "description": "Six-digit NAICS code."
+    },
+    "set_aside": {
+      "$ref": "#/$defs/ExtractedField_SetAside_",
+      "description": "SAM.gov set-aside code stated in the text; null when not stated."
+    },
+    "response_due_date": {
+      "$ref": "#/$defs/ExtractedField_IsoDate_",
+      "description": "Date responses are due, as YYYY-MM-DD; the quote keeps it as printed."
+    },
+    "place_of_performance_state": {
+      "$ref": "#/$defs/ExtractedField_StateCode_",
+      "description": "Two-letter USPS code of the US state of delivery or performance."
+    },
+    "title": {
+      "$ref": "#/$defs/ExtractedField_str_",
+      "description": "Title of the requirement as printed."
+    }
+  },
+  "required": [
+    "solicitation_number",
+    "notice_type",
+    "agency",
+    "naics_code",
+    "set_aside",
+    "response_due_date",
+    "place_of_performance_state",
+    "title"
+  ],
+  "title": "Solicitation",
+  "type": "object"
+}

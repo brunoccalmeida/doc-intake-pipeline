@@ -19,11 +19,14 @@ from doc_intake.core.llm import LLMProvider
 from doc_intake.core.runlog import new_run_id
 from doc_intake.packs.invoice import INVOICE, Invoice
 from doc_intake.packs.receipt import RECEIPT, Receipt
+from doc_intake.packs.solicitation import SOLICITATION, Solicitation
 from evals.baseline import BASELINE_PATH
 from evals.cross_fit import CrossFit, cross_fit
 from evals.fatura import GOLDEN_DIR as FATURA_DIR
 from evals.run import EvalRun, run_eval
 from evals.scoring import DocumentScore
+from evals.solicitation import GOLDEN_DIR as SOLICITATION_DIR
+from evals.solicitation import golden_ids as solicitation_ids
 from evals.sroie import MANIFEST_PATH, load_manifest
 
 _EVALS = Path(__file__).parent
@@ -47,6 +50,7 @@ class Suite[S: BaseModel]:
     title: str
     described: str
     noun: str
+    document_suffix: str
 
     def evaluate(
         self, ids: Sequence[str], provider: LLMProvider, settings: Settings
@@ -67,6 +71,7 @@ class Suite[S: BaseModel]:
                 provider_name=settings.provider,
                 max_retries=settings.max_retries,
                 accept=accept,
+                document_suffix=self.document_suffix,
             )
 
         run = score(ids, None)
@@ -83,7 +88,7 @@ def _fatura_ids() -> list[str]:
     return sorted(path.stem for path in FATURA_DIR.glob("*.json"))
 
 
-SUITES: dict[str, Suite[Receipt] | Suite[Invoice]] = {
+SUITES: dict[str, Suite[Receipt] | Suite[Invoice] | Suite[Solicitation]] = {
     "sroie": Suite(
         name="sroie",
         pack=RECEIPT,
@@ -95,6 +100,7 @@ SUITES: dict[str, Suite[Receipt] | Suite[Invoice]] = {
         title="SROIE receipts",
         described="public scanned receipts",
         noun="receipt",
+        document_suffix=".jpg",
     ),
     "fatura": Suite(
         name="fatura",
@@ -107,6 +113,20 @@ SUITES: dict[str, Suite[Receipt] | Suite[Invoice]] = {
         title="FATURA invoices (template-generated, so scores overstate real invoices)",
         described="public template-generated invoices",
         noun="invoice",
+        document_suffix=".jpg",
+    ),
+    "solicitation": Suite(
+        name="solicitation",
+        pack=SOLICITATION,
+        ids=solicitation_ids,
+        golden_dir=lambda _: SOLICITATION_DIR,
+        recordings_dir=lambda _: _EVALS / "recordings" / "solicitation",
+        baseline=_EVALS / "baseline-solicitation.json",
+        report=Path(".cache/eval/report-solicitation.md"),
+        title="SAM.gov contract notices (furniture NAICS codes, as published)",
+        described="public US federal contract notices",
+        noun="notice",
+        document_suffix=".pdf",
     ),
 }
 DEFAULT = "sroie"

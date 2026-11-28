@@ -1,0 +1,50 @@
+{
+  "solicitation_number": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "notice_type": {
+    "value": null,
+    "citation": null,
+    "reason": "not stated; salient characteristics only"
+  },
+  "agency": {
+    "value": null,
+    "citation": null,
+    "reason": "issuer not printed; only the end user is named"
+  },
+  "naics_code": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "set_aside": {
+    "value": null,
+    "citation": null,
+    "reason": "set-aside not stated in the text"
+  },
+  "response_due_date": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "place_of_performance_state": {
+    "value": "LA",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "NASJRB New Orleans, LA"
+    },
+    "reason": null
+  },
+  "title": {
+    "value": "Replacement Ready Room Lounge Seating with Tablet Arms",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "Requirement: Replacement Ready Room Lounge Seating with Tablet Arms"
+    },
+    "reason": null
+  }
+}

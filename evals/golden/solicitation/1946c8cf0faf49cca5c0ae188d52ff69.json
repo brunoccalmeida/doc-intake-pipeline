@@ -1,0 +1,54 @@
+{
+  "solicitation_number": {
+    "value": "040ADV-27-R-0006",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "solicitation number 040ADV-27-R-0006"
+    },
+    "reason": null
+  },
+  "notice_type": {
+    "value": "amendment",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "This amendment applies edits and changes"
+    },
+    "reason": null
+  },
+  "agency": {
+    "value": null,
+    "citation": null,
+    "reason": "issuer printed only as an abbreviation (GPO, SF 30 block 6)"
+  },
+  "naics_code": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "set_aside": {
+    "value": null,
+    "citation": null,
+    "reason": "set-aside not stated in the text"
+  },
+  "response_due_date": {
+    "value": "2026-12-18",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "5:00 pm EDT on December 18, 2026"
+    },
+    "reason": null
+  },
+  "place_of_performance_state": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed (only the issuing office address)"
+  },
+  "title": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  }
+}

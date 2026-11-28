@@ -1,0 +1,58 @@
+{
+  "solicitation_number": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed (only an NSN is printed)"
+  },
+  "notice_type": {
+    "value": "solicitation",
+    "citation": {
+      "page": 1,
+      "source": "text",
+      "quote": "REQUEST FOR QUOTATION (RFQ)"
+    },
+    "reason": null
+  },
+  "agency": {
+    "value": "General Services Administration",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "General Services Administration"
+    },
+    "reason": null
+  },
+  "naics_code": {
+    "value": "337214",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "NAICS assigned 337214"
+    },
+    "reason": null
+  },
+  "set_aside": {
+    "value": "NONE",
+    "citation": {
+      "page": 3,
+      "source": "text",
+      "quote": "This RFQ is not set aside."
+    },
+    "reason": null
+  },
+  "response_due_date": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  },
+  "place_of_performance_state": {
+    "value": null,
+    "citation": null,
+    "reason": "outside the US (ultimate consignee is Germany)"
+  },
+  "title": {
+    "value": null,
+    "citation": null,
+    "reason": "not printed"
+  }
+}

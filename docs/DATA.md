@@ -161,6 +161,49 @@ A class the template does not annotate is `null`, "not printed": on the images c
 - **Left out:** the buyer (template 49 prints a "Bill to" block and a "BILL_TO" block with different names, so not even the golden set can say who the buyer is), discounts, line items, `AMOUNT_DUE` (no held-out template uses it without `TOTAL`; the converter stops on it rather than decide unseen).
 - **Small sample:** 20 invoices on 10 layouts detect regressions; they do not estimate accuracy on a client's invoices, which is measured on the client's reviewed documents (D21).
 
+## SAM.gov solicitation golden set (solicitation pack, #70)
+
+### Source
+
+| Item | Value |
+| --- | --- |
+| Publisher | SAM.gov (US General Services Administration), contract opportunities |
+| Route | The [Get Opportunities Public API](https://open.gsa.gov/api/get-opportunities-public-api/) v2 (`api.sam.gov/opportunities/v2/search`) to list notices, and each notice's `resourceLinks` to download its attachments. No undocumented endpoint, no scraping (the [terms of use](https://sam.gov/about/terms-of-use) prohibit automated gathering outside the APIs) |
+| Pinned | [`evals/golden/solicitation/manifest.json`](../evals/golden/solicitation/manifest.json): per notice, its SAM.gov id, NAICS code, notice type, file name, download link and SHA-256 |
+| Rebuild | `uv run poe fetch-sam-golden` downloads every pinned attachment again and stops if one no longer matches its SHA-256; `--search` lists the candidates again (needs `DOC_INTAKE_SAM_API_KEY`) |
+
+Access, as documented and as observed on 2026-11-28:
+
+- **Key and limit:** the API needs a personal key, created on SAM.gov under Workspace > Account Details. The daily limit depends on the account: 10 requests a day for a non-federal user without a SAM.gov role, 1,000 with a role or a system account ([rate limit table](https://open.gsa.gov/api/contract-awards/), on the Contract Awards API page; the Opportunities page only says the limit depends on the role). Requesting a role asks for the entity (UEI or CAGE) the user belongs to, as observed on SAM.gov's role request page on 2026-11-28, so this set was built at 10 a day.
+- **Search:** `ncode` takes one full six-digit code (observed: a prefix or a comma-separated list returned nothing), and `postedFrom`..`postedTo` at most one year (the API's documented error). The API "only provides the latest active version of the opportunity" and points to Data Services for the rest ([overview](https://open.gsa.gov/api/get-opportunities-public-api/)); every notice the searches returned was active.
+- **Attachments:** each `resourceLinks` entry downloads without the key (it redirects to a signed Amazon S3 URL), so downloads do not spend the key's requests. The S3 URL answers `GET` only (`HEAD` returns 403).
+- **The extract is not enough:** the public daily file `ContractOpportunitiesFullCSV.csv` (Data Services) has each notice's description but no attachment links ([data dictionary](https://sam.gov/data-services/Data%20Dictionary/Contract%20Opportunities?privacy=Public)).
+
+### Status
+
+The notices and their attachments are published by federal agencies for the public. Works of the US government are not protected by copyright ([17 U.S.C. § 105](https://www.law.cornell.edu/uscode/text/17/105)), and SAM.gov's terms say most material on the site "is free of copyright and may be copied and distributed without permission". So **the selected PDFs, their golden records and the recorded answers about them are committed**: [`evals/golden/solicitation`](../evals/golden/solicitation) and [`evals/recordings/solicitation`](../evals/recordings/solicitation). The PDFs are byte for byte as SAM.gov serves them (the SHA-256 in the manifest). Risk kept in view: an attachment written by a contractor (a brochure, a drawing) could carry the contractor's copyright. The selection rule keeps the agency's own document of each notice (solicitation, notice, statement of work, specification), chosen by file name; a set built later must keep that rule.
+
+### Selection rule
+
+1. **Search:** one year of active notices under five furniture NAICS codes (337214, 337127, 337211, 337215, 337122), one request each: 146 notices, 27 with attachments.
+2. **One PDF per notice:** the notice's base document, chosen by file name: the solicitation, RFQ, notice or, when it is the only PDF, the statement of work or specification. Not an amendment of an attached solicitation, a standard form alone, a questionnaire, a drawing or a floor plan. Notices whose attachments are all DOCX or XLSX are out (6; those readers are #73). Every notice type stays in: the notice type is a field, and the fields a sources sought notice lacks test that the pipeline leaves them empty instead of guessing.
+3. **Controlled material out:** a notice that attaches a DD 2345 (access to export-controlled technical data) or a DD 254 (contract security classification) is excluded, even though its PDFs were public (2 notices). So is a document marked CUI (Controlled Unclassified Information), even as a redacted public release (1 notice: a justification); whether a public posting decontrols it was not settled here, so it stays out of a public repository.
+4. **Personal data:** federal employees named in their official role in the notice the agency published (contracting officer, specialist, program contact) stay; a notice whose PDF names a private person is excluded (1 notice: a signed contract naming the contractor's representative). Checked by searching every page for e-mail addresses, contact blocks and signatures, not by reading every page.
+
+That leaves 17 notices, 333 pages.
+
+### Labeling
+
+The golden records follow the pack's own instructions ([`packs/solicitation`](../src/doc_intake/packs/solicitation/__init__.py)), applied to the text the pipeline reads (its `ingest`), never to SAM.gov's metadata: a field the notice record has but the document does not state is `null`. Each quote is copied from one line of the cited page, and every record passes the same citation checks as a model's answer (`tests/test_eval_solicitation.py`). Three drafts in parallel (6 notices each) disagreed on the agency, so its rule was rewritten and the field relabeled across all notices in one pass. Every convention that came out of the labeling and its review (agency, notice type not read from a form's title or a clause, two NAICS codes, a checked form box, ISBEE with IEE, final destination and several states) is in the instructions, so the model is scored on the rules it was given.
+
+### Known limitations
+
+- **Fillable forms are not read:** 2 of the 17 PDFs (`f1924f17…`, `b9631f94…`) are fillable SF 1449 forms. What was typed into their boxes is held as form field values, which the pipeline's text extraction does not read and which are not drawn on a page image the model receives, so in the text those boxes look blank. `f1924f17…` still prints its solicitation number in the body; its due date, NAICS code and set-aside are `null`, and `b9631f94…` is `null` on every field, which is what the model can see; reading form fields is a pipeline change of its own ([#96](https://github.com/brunoccalmeida/doc-intake-pipeline/issues/96)).
+- **Unchecked boxes print:** the text of an SF 1449 lists every set-aside box label whether checked or not; only a mark in the text, or a sentence, counts. The one checked box in the set (`a4a8d975…`) is extracted as the stray characters `[8j` against `□`: the most fragile label of the set.
+- **One sector, active notices:** furniture codes only, posted in the year before 2026-11-28; another sector's notices may read differently.
+- **Title is the loosest field:** many notices print no labeled title, and the golden one is a heading; an equally good heading scores wrong.
+- **Small sample:** 17 notices detect regressions; they do not estimate accuracy on a client's notices.
+
 ## Datasets checked for calibrating auto-acceptance (#35, not used)
 
 Issue #35 looked for a public labeled receipt set of a few hundred documents to calibrate per-field auto-acceptance (`docs/ARCHITECTURE.md` D14). None qualifies, so **no file was added** and none of these is fetched. Checked on 2026-11-22; a licence counts only when the dataset owner states it at the source, since aggregator licences are often wrong ([Longpre et al., 2023](https://arxiv.org/abs/2310.16787)).

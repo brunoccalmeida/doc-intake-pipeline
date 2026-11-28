@@ -1,0 +1,147 @@
+{
+  "naics": [
+    "337214",
+    "337127",
+    "337211",
+    "337215",
+    "337122"
+  ],
+  "notices": [
+    {
+      "id": "026e6431f3e94c8a8689e823bcbd55c0",
+      "naics": "337214",
+      "type": "Combined Synopsis/Solicitation",
+      "file": "7110016429856 FAR 8 BNOE RFQ.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/a9bef062fad042d686e5a098016b0b00/download",
+      "sha256": "c944f0f4204ccc0879da5878e014ec96aa3f37a5be752d8727fa0e80dffe56e8"
+    },
+    {
+      "id": "08176ce588e647b5b2dccd8c5f350bc6",
+      "naics": "337127",
+      "type": "Presolicitation",
+      "file": "B01_Synopsis_of_Proposed_Contract_Action_1.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/cfb48170c95447a9921f039d179581fb/download",
+      "sha256": "498744440a74394a817a659fe76a8a651654e059167f89ad974847cc41f9512f"
+    },
+    {
+      "id": "1946c8cf0faf49cca5c0ae188d52ff69",
+      "naics": "337215",
+      "type": "Special Notice",
+      "file": "040ADV-27-R-0006-001 Solicitation Amendment - Final.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d410d6c7566a4323a82f97e5a254ab01/download",
+      "sha256": "326380f6cc5b0f3e75cf59acb053fe81d7a72ac54fc3b51f52f23101e59b04d8"
+    },
+    {
+      "id": "194e0655a05f484a94c6239bbafe6058",
+      "naics": "337215",
+      "type": "Presolicitation",
+      "file": "PRESOLICITATION NOTICE _11.16.26.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/0a0561acb1a94608b2c83c8c1b2377a4/download",
+      "sha256": "f3c0611767dc97014aff9ab84cd599f64c9ac76056422d79d1ed3f6a2c7cd3df"
+    },
+    {
+      "id": "2d953ebdd47645f6977f67742704e71f",
+      "naics": "337214",
+      "type": "Sources Sought",
+      "file": "SOURCES SOUGHT_Chairs_Final.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/605aa121201a43018cc853b3f26e9f1a/download",
+      "sha256": "f1b3b80c9ad80a29ce5d9c343b2ede22bce42965f423665bc2a9c5647896254c"
+    },
+    {
+      "id": "463ad2091a684371bd1d16574bcab810",
+      "naics": "337127",
+      "type": "Sources Sought",
+      "file": "Salient Characteristics for 7 Workbenches.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/1132fd832c2d468c9da7f553f8993791/download",
+      "sha256": "bd25d9dab3467f3c10df484f14d3ca25c14702af2bc58143dc79aee33dbaeacb"
+    },
+    {
+      "id": "4c87d03b915d4c2fb9ad35d1277b3ad5",
+      "naics": "337127",
+      "type": "Solicitation",
+      "file": "Sol_140A2327Q0314.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d76119fad97e42ea8b46ff5d02923721/download",
+      "sha256": "92c0a9cb895b77ed32f5ac6e2861a7c7fa489d5c8e5d25edf864300244b2b8cd"
+    },
+    {
+      "id": "567a83a20e6f46b7beaf8868edec805a",
+      "naics": "337127",
+      "type": "Solicitation",
+      "file": "Solicitation RFQ16232076 Cafeteria Furnishing modernization U.S. Embassy Santiago.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8c6f9a7d2b4c4d568cded6a0233ce70a/download",
+      "sha256": "ec1b0be7d810ea6b450009648f531f145c1b3a547cb7c8a78b2c8c0755ecb758"
+    },
+    {
+      "id": "80d0ee28c2ab4c2c87ee2ba52f8846ea",
+      "naics": "337127",
+      "type": "Sources Sought",
+      "file": "ATTACHMENT 2 - Draft SOW_WPAFB CDC FFE.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/829c142fd236489c83b8b82b29a36d71/download",
+      "sha256": "aa02eb99f5d5d81ef417b26d03ebfa3c584e0b9819930af617db8d80ae908dbd"
+    },
+    {
+      "id": "90d0ecd0617d416ab5bc2f5eb0812c1a",
+      "naics": "337214",
+      "type": "Solicitation",
+      "file": "Sol_140A0127Q0056.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/bdf56b15f6a649d18d976dc8edddc2e3/download",
+      "sha256": "d31d148ad13871355ec94ea1bb94d93b1958f2236e1ab44607089ff0277959aa"
+    },
+    {
+      "id": "a4a8d975293f455d848b6ee6ab3679f9",
+      "naics": "337215",
+      "type": "Solicitation",
+      "file": "040ADV-27-R-0006 Final.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d90b81da88e243a0884f834a0b94463b/download",
+      "sha256": "bc7e1f5215a9d4eab69c797f3c685c9ba143ca2947aa9e77e80657dc19163de1"
+    },
+    {
+      "id": "a4e32a488cbe41ffbfcdcb2a54bc413b",
+      "naics": "337214",
+      "type": "Sources Sought",
+      "file": "Sources Sought Market Survey FFE Japan 17 Nov 26.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/9ecbea94b100461e918de7ee50495aa5/download",
+      "sha256": "ef601e590ca570fc66d6f0dbc63ff5bfabb0048ab8a839bf8b8577df24fdbf5f"
+    },
+    {
+      "id": "b776009afb7e456f932a4e3ed88214c1",
+      "naics": "337211",
+      "type": "Combined Synopsis/Solicitation",
+      "file": "Combined Synopsis Solicitation Furniture Tahoma National Cemetery4.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c04209a02b3e4893bb61ebdd9b5c1297/download",
+      "sha256": "1142e3f07597aa5c4835b0bdc706efdde9df490b2c9b4523b5a66843e4f8c715"
+    },
+    {
+      "id": "b9631f94ef5f4264b88e334279ee802b",
+      "naics": "337214",
+      "type": "Combined Synopsis/Solicitation",
+      "file": "FN1625-26 LOUNGE SEATING SOLICITATION.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/05cd75cce83147e5b8717ca55b0a0cff/download",
+      "sha256": "717d5a8a8402f915829254103e2c818c268482e1008cd0a93f4d4d1f3d61f9bd"
+    },
+    {
+      "id": "bbe074bc9c6249ffb4ef4c5105e72c2b",
+      "naics": "337214",
+      "type": "Sources Sought",
+      "file": "Salient_Characteristics_Office_Chair.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/5313ca40a7494ee7a55fd5ddf888578f/download",
+      "sha256": "bdee1e9ac9bf433ae7fc0ceb1a14689c7e06bdb83a6655268b02b2629578e780"
+    },
+    {
+      "id": "f1924f175bea4507ac158b9522167fcc",
+      "naics": "337215",
+      "type": "Solicitation",
+      "file": "SPMYM227Q0050 GEAR LOCKER.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8332f7cb4375453f8b85667a7090a335/download",
+      "sha256": "8097cd047c12025caf47e033d1c629f1734795dd08156779285d45aa43f734b7"
+    },
+    {
+      "id": "f4ea78e7b1da4b5f94871e6103453e44",
+      "naics": "337122",
+      "type": "Combined Synopsis/Solicitation",
+      "file": "S02 - 36C26327Q0115.pdf",
+      "url": "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d5e258f14b89437494eb164dd579d7e7/download",
+      "sha256": "72c6441aa20e0cc83854363fccbafe13abc3a11f2bdb15c1bd7f4dde49e82f2f"
+    }
+  ]
+}
