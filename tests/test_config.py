@@ -114,6 +114,16 @@ def test_api_key_is_hidden_from_repr(monkeypatch: pytest.MonkeyPatch) -> None:
     assert settings.anthropic_api_key.get_secret_value() == "sk-test-not-a-real-key"
 
 
+def test_sam_api_key_is_read_and_hidden_from_repr(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The SAM.gov key only fetches the solicitation golden set (#70); a key in
+    # .env that Settings did not know would stop every command (extra="forbid").
+    monkeypatch.setenv("DOC_INTAKE_SAM_API_KEY", "sam-test-not-a-real-key")
+    settings = Settings()
+    assert "sam-test-not-a-real-key" not in repr(settings)
+    assert settings.sam_api_key is not None
+    assert settings.sam_api_key.get_secret_value() == "sam-test-not-a-real-key"
+
+
 def test_anthropic_profile_defaults_to_none() -> None:
     assert Settings().anthropic_profile is None
 
