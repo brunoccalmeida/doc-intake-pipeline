@@ -1,0 +1,11 @@
+{
+  "key": "a71bfd24f265ee0c17674ccac6ac1d5f6f7fba9075ae4591e920220e1af37da5",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "response": {
+    "text": "{\"solicitation_number\":{\"value\":\"SPMYM227Q0050\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"05solicitationnumber: SPMYM227Q0050\"},\"reason\":null},\"notice_type\":{\"value\":null,\"citation\":null,\"reason\":\"The document does not describe itself in a heading or sentence; only standard form box labels and clause boilerplate appear.\"},\"agency\":{\"value\":null,\"citation\":null,\"reason\":\"The issuer is printed only as an abbreviation (DLA MARITIME - PUGET SOUND).\"},\"naics_code\":{\"value\":\"337215\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"10naics: 337215\"},\"reason\":null},\"set_aside\":{\"value\":\"SBA\",\"citation\":{\"page\":17,\"source\":\"text\",\"quote\":\"[X] (18)\\n(i) 52.219-6, Notice of Total Small Business Set-Aside (Nov 2020)\"},\"reason\":null},\"response_due_date\":{\"value\":\"2026-11-17\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"08offerduedate: 17 Nov 2026\"},\"reason\":null},\"place_of_performance_state\":{\"value\":\"WA\",\"citation\":{\"page\":10,\"source\":\"text\",\"quote\":\"SILVERDALE, WA 98315\"},\"reason\":null},\"title\":{\"value\":\"GEAR LOCKER\",\"citation\":{\"page\":2,\"source\":\"text\",\"quote\":\"Section A - Solicitation/Contract Form\\nGEAR LOCKER\"},\"reason\":null}}",
+    "input_tokens": 72054,
+    "output_tokens": 1107,
+    "model": "claude-opus-5-5"
+  }
+}

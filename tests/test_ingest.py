@@ -7,7 +7,9 @@ scanned page is an image whose words only OCR can recover.
 
 import hashlib
 import io
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 
 import pytest
 from PIL import Image, ImageDraw, ImageFont
@@ -44,6 +46,12 @@ def write_pdf(path: Path, pages: list[str | Image.Image]) -> Path:
     with 40 pt leading). An image page has no text at all, like a scan: the
     image is embedded raw (8-bit grayscale) across the top of the page.
     """
+    path.write_bytes(serialize_pdf(pdf_objects(pages)))
+    return path
+
+
+def pdf_objects(pages: list[str | Image.Image]) -> list[bytes]:
+    """The objects of ``write_pdf``'s file, object 1 first."""
     count = len(pages)
     # Objects 1-3 are shared; page i owns 4+3i (page), 5+3i (content), 6+3i (image or null).
     kids = " ".join(f"{4 + 3 * i} 0 R" for i in range(count))
@@ -74,7 +82,11 @@ def write_pdf(path: Path, pages: list[str | Image.Image]) -> Path:
         )
         objects.append(b"<< /Length %d >>\nstream\n%s\nendstream" % (len(content), content))
         objects.append(image)
+    return objects
 
+
+def serialize_pdf(objects: list[bytes]) -> bytes:
+    """A PDF file of ``objects``, numbered from 1 in order, object 1 the catalog."""
     out = bytearray(b"%PDF-1.7\n")
     offsets: list[int] = []
     for number, body in enumerate(objects, start=1):
@@ -88,7 +100,101 @@ def write_pdf(path: Path, pages: list[str | Image.Image]) -> Path:
         len(objects) + 1,
         xref_at,
     )
-    path.write_bytes(bytes(out))
+    return bytes(out)
+
+
+@dataclass(frozen=True)
+class FormField:
+    """One AcroForm field, with one widget per option for a radio group.
+
+    ``value`` is what was filled in: a text or combo box value, a checkbox's
+    on state (``"Yes"``; empty is unchecked) or a radio group's chosen option
+    (empty is none). ``options`` are a combo or list box's choices or a radio
+    group's buttons. ``tooltip`` is the field's alternate name (``/TU``);
+    ``flags`` is the widget's annotation flags (``/F``; 2 Hidden, 32 NoView).
+    """
+
+    name: str
+    value: str = ""
+    tooltip: str | None = None
+    kind: Literal["text", "checkbox", "combo", "list", "radio"] = "text"
+    options: tuple[str, ...] = ()
+    flags: int = 0
+
+
+def pdf_text(text: str) -> bytes:
+    """A PDF hex string (UTF-16BE with BOM): any character, no escaping.
+
+    ``surrogatepass`` lets a test write a malformed string (a lone surrogate).
+    """
+    return b"<FEFF%s>" % text.encode("utf-16-be", "surrogatepass").hex().upper().encode()
+
+
+def write_form_pdf(path: Path, page: str | Image.Image, fields: list[FormField]) -> Path:
+    """Write a one-page fillable PDF (AcroForm): ``page`` as in ``write_pdf``, plus ``fields``.
+
+    Every widget is an annotation on the page. Checkboxes and radio buttons
+    have an empty appearance for each state, so PDFium can tell which is on.
+    """
+    # write_pdf's objects 1-6 with the catalog (1) and the page (4) rewritten;
+    # 7 is the shared empty appearance, then each field and its widgets.
+    objects = [*pdf_objects([page]), b"<< /Length 0 >>\nstream\n\nendstream"]
+    field_refs: list[int] = []
+    widget_refs: list[int] = []
+
+    def widget_rect() -> bytes:
+        top = 520 - 30 * len(widget_refs)
+        return b"/Rect [72 %d 300 %d]" % (top - 20, top)
+
+    for field in fields:
+        number = len(objects) + 1
+        field_refs.append(number)
+        own = b"/T %s" % pdf_text(field.name)
+        if field.tooltip is not None:
+            own += b" /TU %s" % pdf_text(field.tooltip)
+        widget = b"/Type /Annot /Subtype /Widget /P 4 0 R"
+        if field.flags:
+            widget += b" /F %d" % field.flags
+        match field.kind:
+            case "text":
+                body = b"/FT /Tx /V %s" % pdf_text(field.value)
+            case "combo" | "list":
+                choices = b" ".join(pdf_text(option) for option in field.options)
+                # Ff bit 18: combo box; a choice field without it is a list box
+                # (ISO 32000-1, table 230).
+                flags = b" /Ff 131072" if field.kind == "combo" else b""
+                body = b"/FT /Ch%s /Opt [%s] /V %s" % (flags, choices, pdf_text(field.value))
+            case "checkbox":
+                state = b"/Yes" if field.value else b"/Off"
+                body = b"/FT /Btn /V %s /AS %s /AP << /N << /Yes 7 0 R /Off 7 0 R >> >>" % (
+                    state,
+                    state,
+                )
+            case "radio":
+                kids = range(number + 1, number + 1 + len(field.options))
+                chosen = f"/{field.value}".encode() if field.value else b"/Off"
+                # Ff bits 15 and 16: no toggle to off, radio (ISO 32000-1, table 226).
+                objects.append(
+                    b"<< /FT /Btn /Ff 49152 %s /V %s /Kids [%s] >>"
+                    % (own, chosen, " ".join(f"{kid} 0 R" for kid in kids).encode())
+                )
+                for option in field.options:
+                    widget_refs.append(len(objects) + 1)
+                    on = f"/{option}".encode()
+                    state = on if option == field.value else b"/Off"
+                    objects.append(
+                        b"<< %s %s /Parent %d 0 R /AS %s /AP << /N << %s 7 0 R /Off 7 0 R >> >> >>"
+                        % (widget, widget_rect(), number, state, on)
+                    )
+                continue
+        widget_refs.append(number)
+        objects.append(b"<< %s %s %s %s >>" % (widget, widget_rect(), own, body))
+
+    fields_array = " ".join(f"{ref} 0 R" for ref in field_refs).encode()
+    annots = " ".join(f"{ref} 0 R" for ref in widget_refs).encode()
+    objects[0] = b"<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [%s] >> >>" % fields_array
+    objects[3] = objects[3].replace(b" /Contents", b" /Annots [%s] /Contents" % annots)
+    path.write_bytes(serialize_pdf(objects))
     return path
 
 
@@ -138,6 +244,155 @@ def test_line_breaks_are_newlines_and_text_is_otherwise_literal(tmp_path: Path) 
     document = ingest(pdf, tessdata_dir=tmp_path)
 
     assert document.pages[0].text == "TOTAL 12.50\nTHANK YOU"
+
+
+def test_filled_form_fields_follow_the_page_text_under_their_labels(tmp_path: Path) -> None:
+    # A fillable form keeps what was typed as field values, outside the text
+    # layer (issue #96). The label is the field's tooltip, else its name.
+    pdf = write_form_pdf(
+        tmp_path / "form.pdf",
+        "SOLICITATION",
+        [
+            FormField("Page1.SOLNUM", "FN1625-26", tooltip="5. SOLICITATION NUMBER"),
+            FormField("10naics", "337215"),
+        ],
+    )
+
+    page = ingest(pdf, tessdata_dir=tmp_path / "no-tessdata").pages[0]
+
+    assert page.source == "text_layer"
+    assert page.text == (
+        "SOLICITATION\n\nForm fields:\n5. SOLICITATION NUMBER: FN1625-26\n10naics: 337215"
+    )
+
+
+def test_empty_form_fields_add_nothing(tmp_path: Path) -> None:
+    pdf = write_form_pdf(
+        tmp_path / "form.pdf",
+        "SOLICITATION",
+        [FormField("blank"), FormField("spaces", "   ", tooltip="8. OFFER DUE DATE")],
+    )
+
+    assert ingest(pdf, tessdata_dir=tmp_path).pages[0].text == "SOLICITATION"
+
+
+def test_a_checked_box_is_read_and_an_unchecked_one_is_not(tmp_path: Path) -> None:
+    pdf = write_form_pdf(
+        tmp_path / "form.pdf",
+        "SOLICITATION",
+        [
+            FormField("14rfqcheckbox", "Yes", kind="checkbox"),
+            FormField("14ifbcheckbox", kind="checkbox"),
+        ],
+    )
+
+    text = ingest(pdf, tessdata_dir=tmp_path).pages[0].text
+
+    assert text == "SOLICITATION\n\nForm fields:\n14rfqcheckbox: Yes"
+
+
+def test_a_radio_group_gives_its_chosen_button_once(tmp_path: Path) -> None:
+    # Each button is a widget of the same field; only the one that is on
+    # stands for the field, so the choice is listed once.
+    pdf = write_form_pdf(
+        tmp_path / "form.pdf",
+        "SOLICITATION",
+        [
+            FormField("method", "RFQ", tooltip="14. METHOD", kind="radio", options=("IFB", "RFQ")),
+            FormField("unset", kind="radio", options=("A", "B")),
+        ],
+    )
+
+    text = ingest(pdf, tessdata_dir=tmp_path).pages[0].text
+
+    assert text == "SOLICITATION\n\nForm fields:\n14. METHOD: RFQ"
+
+
+def test_a_combo_box_gives_its_chosen_option(tmp_path: Path) -> None:
+    pdf = write_form_pdf(
+        tmp_path / "form.pdf",
+        "SOLICITATION",
+        [FormField("state", "WA", tooltip="State", kind="combo", options=("OR", "WA"))],
+    )
+
+    text = ingest(pdf, tessdata_dir=tmp_path).pages[0].text
+
+    assert text == "SOLICITATION\n\nForm fields:\nState: WA"
+
+
+def test_a_list_box_gives_its_chosen_option(tmp_path: Path) -> None:
+    pdf = write_form_pdf(
+        tmp_path / "form.pdf",
+        "SOLICITATION",
+        [FormField("unit", "EA", tooltip="Unit", kind="list", options=("BX", "EA"))],
+    )
+
+    text = ingest(pdf, tessdata_dir=tmp_path).pages[0].text
+
+    assert text == "SOLICITATION\n\nForm fields:\nUnit: EA"
+
+
+@pytest.mark.parametrize("flag", [2, 32], ids=["hidden", "noview"])
+def test_a_field_not_shown_is_not_read(tmp_path: Path, flag: int) -> None:
+    # A Hidden widget is neither displayed nor printed, a NoView one is not
+    # displayed (ISO 32000-1, table 165): no reader of the page sees its value,
+    # so the document does not show it (AGENTS.md invariant 1).
+    pdf = write_form_pdf(
+        tmp_path / "form.pdf",
+        "SOLICITATION",
+        [FormField("shown", "A-17"), FormField("internal", "B-99", flags=flag)],
+    )
+
+    text = ingest(pdf, tessdata_dir=tmp_path).pages[0].text
+
+    assert text == "SOLICITATION\n\nForm fields:\nshown: A-17"
+
+
+def test_a_malformed_form_value_drops_the_bad_character_like_the_text_layer(
+    tmp_path: Path,
+) -> None:
+    # A lone UTF-16 surrogate is a malformed PDF string; strict decoding would
+    # raise UnicodeDecodeError, which is not an IngestError, and stop a whole
+    # folder run. The text layer drops such characters (pypdfium2's
+    # get_text_bounded, errors="ignore"); form values do the same.
+    pdf = write_form_pdf(tmp_path / "form.pdf", "SOLICITATION", [FormField("n", "A\ud800-17")])
+
+    text = ingest(pdf, tessdata_dir=tmp_path).pages[0].text
+
+    assert text == "SOLICITATION\n\nForm fields:\nn: A-17"
+
+
+def test_form_value_line_breaks_are_newlines(tmp_path: Path) -> None:
+    # Text field values break lines with "\r" (seen in SAM.gov SF 1449 forms);
+    # a citation quotes one convention, the same as the text layer's.
+    pdf = write_form_pdf(
+        tmp_path / "form.pdf",
+        "SOLICITATION",
+        [FormField("address", "PO BOX 11849\rLEXINGTON, KY\r\n40578", tooltip="18a. PAY BY")],
+    )
+
+    text = ingest(pdf, tessdata_dir=tmp_path).pages[0].text
+
+    assert text == "SOLICITATION\n\nForm fields:\n18a. PAY BY: PO BOX 11849\nLEXINGTON, KY\n40578"
+
+
+def test_form_fields_on_a_scanned_page_join_its_ocr_text_and_leave_its_image_alone(
+    tmp_path: Path, tessdata_dir: Path
+) -> None:
+    # The value reaches the model once, as text: the page image is rendered
+    # without the form layer, the same image as the page without a form.
+    scan = draw_text("TOTAL 12.50 CASH")
+    form = write_form_pdf(tmp_path / "form.pdf", scan, [FormField("invoice", "A-17")])
+    plain = write_pdf(tmp_path / "plain.pdf", [scan])
+
+    page = ingest(form, tessdata_dir=tessdata_dir).pages[0]
+    plain_page = ingest(plain, tessdata_dir=tessdata_dir).pages[0]
+
+    assert page.source == "ocr"
+    assert page.text == plain_page.text + "\n\nForm fields:\ninvoice: A-17"
+    assert page.image is not None
+    assert plain_page.image is not None
+    assert page.image.digest == plain_page.image.digest
 
 
 def test_faded_print_between_dark_scanner_borders_is_read(
