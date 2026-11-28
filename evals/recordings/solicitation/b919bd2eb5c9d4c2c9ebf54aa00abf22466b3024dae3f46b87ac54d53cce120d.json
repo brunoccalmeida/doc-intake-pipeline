@@ -1,0 +1,11 @@
+{
+  "key": "b919bd2eb5c9d4c2c9ebf54aa00abf22466b3024dae3f46b87ac54d53cce120d",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "response": {
+    "text": "{\"solicitation_number\":{\"value\":null,\"citation\":null,\"reason\":\"The statement of work prints no solicitation number.\"},\"notice_type\":{\"value\":null,\"citation\":null,\"reason\":\"The document is a statement of work only and does not say what type of notice it is.\"},\"agency\":{\"value\":null,\"citation\":null,\"reason\":\"No issuing organization is printed in full; only Wright-Patterson Air Force Base is named as the delivery location.\"},\"naics_code\":{\"value\":null,\"citation\":null,\"reason\":\"No NAICS code is printed.\"},\"set_aside\":{\"value\":null,\"citation\":null,\"reason\":\"No set-aside is stated.\"},\"response_due_date\":{\"value\":null,\"citation\":null,\"reason\":\"No response due date is printed.\"},\"place_of_performance_state\":{\"value\":\"OH\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"WPAFB, OH 45433\"},\"reason\":null},\"title\":{\"value\":\"Child Development Center Child Care Furniture and Equipment\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"Child Development Center Child Care Furniture and Equipment\"},\"reason\":null}}",
+    "input_tokens": 15166,
+    "output_tokens": 377,
+    "model": "claude-opus-5-5"
+  }
+}

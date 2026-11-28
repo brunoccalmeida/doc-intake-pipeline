@@ -1,0 +1,11 @@
+{
+  "key": "a4d6b0bc5b49c3aaf625262525732cc6caaaf18e246f092f187a00a225f9f2d3",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "response": {
+    "text": "{\"solicitation_number\":{\"value\":null,\"citation\":null,\"reason\":\"No solicitation number is printed in the document.\"},\"notice_type\":{\"value\":null,\"citation\":null,\"reason\":\"The document is a salient characteristics specification and does not state a notice type.\"},\"agency\":{\"value\":null,\"citation\":null,\"reason\":\"No issuing organization is printed; the Marine Corps Reserve Center is named only as the end user.\"},\"naics_code\":{\"value\":null,\"citation\":null,\"reason\":\"No NAICS code is stated.\"},\"set_aside\":{\"value\":null,\"citation\":null,\"reason\":\"No set-aside is stated.\"},\"response_due_date\":{\"value\":null,\"citation\":null,\"reason\":\"No response due date is printed.\"},\"place_of_performance_state\":{\"value\":\"LA\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"End User: United States Marine Corps Reserve Center - VMR Belle Chasse, NASJRB New Orleans, LA\"},\"reason\":null},\"title\":{\"value\":\"Replacement Ready Room Lounge Seating with Tablet Arms\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"Requirement: Replacement Ready Room Lounge Seating with Tablet Arms\"},\"reason\":null}}",
+    "input_tokens": 5709,
+    "output_tokens": 417,
+    "model": "claude-opus-5-5"
+  }
+}

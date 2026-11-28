@@ -1,0 +1,11 @@
+{
+  "key": "42df19df5b45afe800286332e1c8442e4589cafe88261ec40aa32637aa77e4ea",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "response": {
+    "text": "{\"solicitation_number\":{\"value\":null,\"citation\":null,\"reason\":\"No solicitation or notice number is printed in the document.\"},\"notice_type\":{\"value\":\"sources_sought\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"This is a Sources Sought announcement for market research and will be used for planning purposes only.\"},\"reason\":null},\"agency\":{\"value\":\"U.S. Army Corps of Engineers\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"The U.S. Army Corps of Engineers (USACE) Louisville District is \\nseeking businesses\"},\"reason\":null},\"naics_code\":{\"value\":null,\"citation\":null,\"reason\":\"The document states two NAICS codes (337214 and 333998) for the same action.\"},\"set_aside\":{\"value\":null,\"citation\":null,\"reason\":\"No set-aside is stated; the notice seeks both small and large businesses for market research.\"},\"response_due_date\":{\"value\":\"2026-11-24\",\"citation\":{\"page\":3,\"source\":\"text\",\"quote\":\"Responses are due NLT 1:00 PM on 24 November 2026.\"},\"reason\":null},\"place_of_performance_state\":{\"value\":null,\"citation\":null,\"reason\":\"Work is performed outside the US, at Naval Air Facility Atsugi, Japan.\"},\"title\":{\"value\":null,\"citation\":null,\"reason\":\"No title is printed under a label or as a notice heading.\"}}",
+    "input_tokens": 8324,
+    "output_tokens": 462,
+    "model": "claude-opus-5-5"
+  }
+}

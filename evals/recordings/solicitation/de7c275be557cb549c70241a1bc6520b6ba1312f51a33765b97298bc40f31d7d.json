@@ -1,0 +1,11 @@
+{
+  "key": "de7c275be557cb549c70241a1bc6520b6ba1312f51a33765b97298bc40f31d7d",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "response": {
+    "text": "{\"solicitation_number\":{\"value\":null,\"citation\":null,\"reason\":\"The document does not print a solicitation or notice number.\"},\"notice_type\":{\"value\":null,\"citation\":null,\"reason\":\"The document is a salient characteristics specification and does not say what type of notice it is.\"},\"agency\":{\"value\":null,\"citation\":null,\"reason\":\"The document does not name an issuing organization.\"},\"naics_code\":{\"value\":null,\"citation\":null,\"reason\":\"The document does not state a NAICS code.\"},\"set_aside\":{\"value\":null,\"citation\":null,\"reason\":\"The document does not state a set-aside.\"},\"response_due_date\":{\"value\":null,\"citation\":null,\"reason\":\"The document does not print a response due date.\"},\"place_of_performance_state\":{\"value\":null,\"citation\":null,\"reason\":\"The document does not name a delivery or performance location.\"},\"title\":{\"value\":\"Heavy-Duty ESD Mobile Workstations\",\"citation\":{\"page\":1,\"source\":\"text\",\"quote\":\"Salient Characteristics: Heavy-Duty ESD Mobile Workstations\"},\"reason\":null}}",
+    "input_tokens": 17541,
+    "output_tokens": 358,
+    "model": "claude-opus-5-5"
+  }
+}

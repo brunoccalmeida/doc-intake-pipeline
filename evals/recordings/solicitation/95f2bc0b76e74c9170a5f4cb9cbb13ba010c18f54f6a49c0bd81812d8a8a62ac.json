@@ -1,0 +1,11 @@
+{
+  "key": "95f2bc0b76e74c9170a5f4cb9cbb13ba010c18f54f6a49c0bd81812d8a8a62ac",
+  "provider": "claude",
+  "model": "claude-opus-5-5",
+  "response": {
+    "text": "{\"solicitation_number\":{\"value\":\"140A2327Q0314\",\"citation\":{\"page\":3,\"source\":\"text\",\"quote\":\"Solicitation No. \\n140A2327Q0314\"},\"reason\":null},\"notice_type\":{\"value\":\"solicitation\",\"citation\":{\"page\":3,\"source\":\"text\",\"quote\":\"This is a combined synopsis/solicitation for commercial products or commercial services\"},\"reason\":null},\"agency\":{\"value\":\"Department of the Interior\",\"citation\":{\"page\":3,\"source\":\"text\",\"quote\":\"The Department of the Interior (DOI), Bureau of Indian Education (BIE), Division of Acquisitions is \\nawarding a single Firm-Fixed Price type purchase order\"},\"reason\":null},\"naics_code\":{\"value\":\"337127\",\"citation\":{\"page\":3,\"source\":\"text\",\"quote\":\"NAICS Code 337127, Institutional Furniture Manufacturing\"},\"reason\":null},\"set_aside\":{\"value\":\"ISBEE\",\"citation\":{\"page\":11,\"source\":\"text\",\"quote\":\"This solicitation is a set-aside for ISBEE, however IEE \\nentities can submit a bid.\"},\"reason\":null},\"response_due_date\":{\"value\":\"2026-12-24\",\"citation\":{\"page\":11,\"source\":\"text\",\"quote\":\"All quotes in response to this opportunity are due no later than 16:00 CST on December 24, 2026.\"},\"reason\":null},\"place_of_performance_state\":{\"value\":\"NM\",\"citation\":{\"page\":3,\"source\":\"text\",\"quote\":\"Albuquerque, NM 87105\"},\"reason\":null},\"title\":{\"value\":\"Classroom Furniture Replacement\",\"citation\":{\"page\":3,\"source\":\"text\",\"quote\":\"Project Title \\nClassroom Furniture Replacement\"},\"reason\":null}}",
+    "input_tokens": 19918,
+    "output_tokens": 583,
+    "model": "claude-opus-5-5"
+  }
+}
