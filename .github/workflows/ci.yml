@@ -303,10 +303,11 @@ jobs:
   # runs a stale copy. No paid
   # call: the API key is a dummy the provider refuses.
   #
-  # Two machines, two ways uv finds Python: ubuntu-latest (26.04) ships the
-  # Python 3.14 of .python-version, so uv uses it; ubuntu-24.04 does not, so
-  # uv downloads one into the home of whoever runs the install. Only the
-  # second shows an install as root breaking the service (#61).
+  # Two machines, because uv finds Python two ways: from the system when it
+  # ships the version in .python-version, or by downloading one into the home
+  # of whoever runs the install. Only a download shows an install as root
+  # breaking the service (#61). Neither runner ships Python 3.15 today, so both
+  # download; ubuntu-24.04 keeps the download covered once ubuntu-latest ships it.
   deploy-smoke:
     strategy:
       fail-fast: false
