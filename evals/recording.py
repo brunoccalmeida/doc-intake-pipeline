@@ -68,12 +68,13 @@ def request_key(request: LLMRequest, *, provider: str, model: str) -> str:
             "provider": provider,
             "model": model,
             "instructions": request.instructions,
-            # Each image by its digest: as discriminating as the bytes, and short.
+            # Each image by its content digest: the file's bytes, or the pixels
+            # of a rendered page, whose PNG bytes differ by platform (#70).
             "images": [
                 {
                     "label": image.label,
                     "media_type": image.media_type,
-                    "sha256": hashlib.sha256(image.data).hexdigest(),
+                    "sha256": image.digest,
                 }
                 for image in request.images
             ],

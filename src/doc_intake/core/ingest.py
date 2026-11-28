@@ -10,6 +10,7 @@ literally, so the only change is ``\\r\\n`` to ``\\n``. Error messages name the
 file, never its content (AGENTS.md invariant 6).
 """
 
+import hashlib
 import io
 from pathlib import Path
 from typing import Annotated, Literal, Self
@@ -40,10 +41,22 @@ type TextSource = Literal["text_layer", "ocr"]
 
 
 class PageImage(StrictModel, frozen=True):
-    """An encoded page image (the file's bytes) and its media type."""
+    """An encoded page image and its media type.
+
+    ``digest`` identifies its content: the SHA-256 of the file's own bytes for
+    an image file sent as it is (the default), or ``pixel_digest`` for a page
+    the pipeline renders and encodes, whose PNG bytes differ by platform.
+    """
 
     media_type: ImageMediaType
     data: bytes
+    digest: str = ""
+
+    @model_validator(mode="after")
+    def _digest_defaults_to_the_bytes(self) -> Self:
+        if not self.digest:
+            object.__setattr__(self, "digest", hashlib.sha256(self.data).hexdigest())
+        return self
 
 
 class PageText(StrictModel, frozen=True):
@@ -180,7 +193,17 @@ def _png(image: Image.Image) -> PageImage:
     """A rendered page as PNG: lossless, so the model sees the pixels OCR read."""
     buffer = io.BytesIO()
     image.save(buffer, format="PNG")
-    return PageImage(media_type="image/png", data=buffer.getvalue())
+    return PageImage(media_type="image/png", data=buffer.getvalue(), digest=pixel_digest(image))
+
+
+def pixel_digest(image: Image.Image) -> str:
+    """SHA-256 of an image's mode, size and raw pixels: the same whatever encoded it.
+
+    Pillow compresses PNG with zlib-ng on Windows and zlib on Linux, so one
+    rendered page has two byte strings and one set of pixels (observed in #70).
+    """
+    header = f"{image.mode}:{image.width}x{image.height}:".encode()
+    return hashlib.sha256(header + image.tobytes()).hexdigest()
 
 
 def require_ocr_data(tessdata_dir: Path) -> None:

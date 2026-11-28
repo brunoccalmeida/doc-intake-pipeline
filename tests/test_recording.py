@@ -6,6 +6,7 @@ new recording instead of silently scoring a stale one (``docs/ARCHITECTURE.md``
 D4). Replay never calls a provider; a missing recording fails, naming the fix.
 """
 
+import hashlib
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
@@ -74,7 +75,7 @@ def test_key_is_a_stable_sha256_of_the_request() -> None:
         lambda: key(replace(REQUEST, output_schema=OtherSale)),
         lambda: key(model="m-2"),
         lambda: key(provider="openai"),
-        lambda: key(replace(REQUEST, images=(replace(IMAGE, data=b"other png"),))),
+        lambda: key(replace(REQUEST, images=(ImageInput(IMAGE.label, IMAGE.media_type, b"x"),))),
         lambda: key(replace(REQUEST, images=(replace(IMAGE, label="Image of page 2:"),))),
         lambda: key(replace(REQUEST, images=(replace(IMAGE, media_type="image/jpeg"),))),
         lambda: key(replace(REQUEST, images=())),
@@ -151,3 +152,22 @@ def test_the_pinned_recordings_commit_is_well_formed() -> None:
 
     assert pin.repository == "brunoccalmeida/doc-intake-recordings"
     assert len(pin.commit) == 40
+
+
+def test_the_key_follows_an_image_s_digest_not_its_encoded_bytes() -> None:
+    # Same pixels, PNG bytes from another zlib: the same request (#70).
+    same = ImageInput(label=IMAGE.label, media_type="image/png", data=b"other png", digest="d1")
+    first = ImageInput(label=IMAGE.label, media_type="image/png", data=b"page 1 png", digest="d1")
+    other = ImageInput(label=IMAGE.label, media_type="image/png", data=b"page 1 png", digest="d2")
+
+    def with_image(image: ImageInput) -> LLMRequest:
+        return replace(REQUEST, images=(image,))
+
+    assert key(with_image(same)) == key(with_image(first))
+    assert key(with_image(other)) != key(with_image(first))
+
+
+def test_an_image_s_digest_defaults_to_its_bytes() -> None:
+    # Every key recorded before #70 hashed the bytes: an image with no other
+    # digest keeps that key.
+    assert IMAGE.digest == hashlib.sha256(b"page 1 png").hexdigest()

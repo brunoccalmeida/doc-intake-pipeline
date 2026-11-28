@@ -6,6 +6,7 @@ inversion, ``docs/ARCHITECTURE.md`` D2). Concrete providers live in the
 implements the same method.
 """
 
+import hashlib
 from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
@@ -16,11 +17,22 @@ type ImageMediaType = Literal["image/png", "image/jpeg"]
 
 @dataclass(frozen=True, slots=True)
 class ImageInput:
-    """An image the model reads before the prompt, introduced by a short label."""
+    """An image the model reads before the prompt, introduced by a short label.
+
+    ``digest`` identifies the image's content for the eval's recording key; it
+    defaults to the SHA-256 of ``data``. A page the pipeline renders passes the
+    digest of its pixels instead, since PNG bytes differ by platform (#70).
+    Build a new one for new content: ``dataclasses.replace`` copies the digest.
+    """
 
     label: str
     media_type: ImageMediaType
     data: bytes
+    digest: str = ""
+
+    def __post_init__(self) -> None:
+        if not self.digest:
+            object.__setattr__(self, "digest", hashlib.sha256(self.data).hexdigest())
 
 
 @dataclass(frozen=True, slots=True)

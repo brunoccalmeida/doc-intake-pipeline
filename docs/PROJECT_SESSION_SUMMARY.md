@@ -74,6 +74,7 @@ Estado do projeto entre chats. Guarda **só o estado e a próxima missão**; o r
 - Estimativa de custo por caractere erra: texto de edital (cláusulas, códigos) deu ~2 caracteres por token, não 3,5 (na #70, piloto 60% acima). Estime pelo piloto, não pela conta de cabeça.
 - Gabarito rotulado à mão se confere contra as respostas gravadas: na #70, 2 dos 4 "erros" do modelo eram rótulos errados pela regra já escrita. Corrigir rótulo, sim, só pela regra existente e com o porquê no PR; mudar a regra depois de ver a resposta invalida a medição.
 - SAM.gov: a chave pessoal fica em `sam.gov/workspace/profile/account-details` (o `profile/details` da documentação dá 404); os links de anexo redirecionam para S3 assinado, que só aceita `GET` (`HEAD` dá 403).
+- Gravação feita no Windows precisa tocar no Linux do CI: depois de gravar algo novo, rode o replay no Docker (`python:3.15-slim`, `UV_PROJECT_ENVIRONMENT=/venv` para não tocar no `.venv` do host) antes do PR. Na #70, o PNG da página escaneada saía com outros bytes no Linux (zlib-ng contra zlib) e a gravação não tocava; a chave agora usa o hash dos pixels. Nova regravação de diretório público também entra na lista de exceções do `.gitleaks.toml`.
 
 ## Medida de esforço
 
