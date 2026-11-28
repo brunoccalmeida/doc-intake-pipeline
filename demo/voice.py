@@ -12,9 +12,10 @@
 Run by ``uv run poe demo-voice`` (``demo/narration.py``), never by hand: that
 script names the file by the line's key and passes the voice. It runs on its
 own Python and lock (``demo/voice.py.lock``), because Kokoro's package does not
-install on this project's Python 3.14, and its phonemizer (espeak-ng, GPL-3.0)
-stays out of the core's environment. The voice's files are downloaded once into
-``.cache/voice`` and checked against the SHA-256 in ``demo/narration.py``.
+install on this project's Python 3.15 (onnxruntime has no cp315 wheel), and
+its phonemizer (espeak-ng, GPL-3.0) stays out of the core's environment. The
+voice's files are downloaded once into ``.cache/voice`` and checked against
+the SHA-256 in ``demo/narration.py``.
 """
 
 import argparse
