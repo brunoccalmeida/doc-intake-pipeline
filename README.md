@@ -81,7 +81,7 @@ A wrong value should be caught by review, not reach you unchecked, so every chan
 
 ## What it does not do yet
 
-- **Receipts and invoices.** A daily run reads one of the two: receipts by default, invoices with `--pack invoice`, each from its own folder. Another document type (purchase orders, IDs, forms) means a new field list and a new test set of that type, measured the same way. Invoice line items and the buyer are not read yet.
+- **Receipts, invoices and contract notices.** A daily run reads one of the three: receipts by default, invoices with `--pack invoice`, contract notices with `--pack solicitation`, each from its own folder. Contract notices can also be ranked against your criteria: must-haves such as a small business set-aside or enough days to respond exclude a notice outright, and weighted preferences are scored with the passage each score rests on ([how](deploy/README.md#ranking-contract-notices-against-criteria)). How well that ranking matches a person's choice is not measured yet. Another document type (purchase orders, IDs, forms) means a new field list and a new test set of that type, measured the same way. Invoice line items and the buyer are not read yet.
 - **The numbers above come from public documents:** receipts from one country and period (Malaysia, 2016 to 2018), and invoices generated from templates as clean digital pages, not scans. They show the pipeline does not get worse; they do not predict accuracy on your documents, which would be measured on a sample of them ([known limitations](docs/DATA.md#known-limitations)).
 - **English text only**, for now.
 - **Review happens in the spreadsheet.** There is no review screen yet, and a correction made in the sheet is not sent back to the pipeline.

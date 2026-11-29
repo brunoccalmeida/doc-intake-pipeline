@@ -62,6 +62,10 @@ class Settings(BaseSettings):
     # of the fields it accepts skip review, except an audit share. Unset, every
     # image-read value goes to review (docs/ARCHITECTURE.md D14, D22).
     acceptance_policy: Path | None = None
+    # A client's criteria file (TOML, deploy/criteria.example.toml): a run
+    # also ranks its documents against them and writes ranking.csv. Unset,
+    # nothing is ranked (docs/ARCHITECTURE.md D28).
+    criteria: Path | None = None
 
     @field_validator("anthropic_profile", mode="before")
     @classmethod

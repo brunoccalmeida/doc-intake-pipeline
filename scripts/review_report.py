@@ -22,8 +22,9 @@ from doc_intake.core.extract import Pack
 from doc_intake.error_report import CONFIDENCE, FieldErrors, error_report
 from doc_intake.packs.invoice import INVOICE
 from doc_intake.packs.receipt import RECEIPT
+from doc_intake.packs.solicitation import SOLICITATION
 from doc_intake.review import Label, ReviewError, read_reviewed_run
-from scripts.packs import add_pack_argument
+from scripts.packs import UnknownPackError, add_pack_argument
 
 COLUMNS = ("field", "source", "reviewed", "errors", "error rate", f"upper {CONFIDENCE:.0%}")
 
@@ -37,10 +38,14 @@ def main(argv: list[str] | None = None) -> int:
 
     # One call per pack, not a lookup: each pack keeps its own schema type.
     match args.pack:
+        case RECEIPT.name:
+            return _report(RECEIPT, folders)
         case INVOICE.name:
             return _report(INVOICE, folders)
-        case _:
-            return _report(RECEIPT, folders)
+        case SOLICITATION.name:
+            return _report(SOLICITATION, folders)
+        case name:
+            raise UnknownPackError(name)
 
 
 def _report[S: BaseModel](pack: Pack[S], folders: list[Path]) -> int:

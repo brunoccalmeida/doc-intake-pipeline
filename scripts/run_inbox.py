@@ -4,21 +4,26 @@
     uv run poe inbox INBOX RUNS --replay DIR         # recorded answers: no key, no cost
     uv run poe inbox INBOX RUNS --settle 0           # take files written just now
     uv run poe inbox INBOX RUNS --pack invoice       # default pack: receipt
+    uv run poe inbox INBOX RUNS --pack solicitation  # with DOC_INTAKE_CRITERIA: ranked
 
 Each run creates ``RUNS/<UTC time>/`` with ``results.csv`` (one row per field;
 the review queue is the rows whose ``field_status`` is ``needs_review``) and
-the processed originals in ``documents/``; see ``doc_intake.batch``.
+the processed originals in ``documents/``; see ``doc_intake.batch``. With
+``DOC_INTAKE_CRITERIA`` (docs/ARCHITECTURE.md D28), also ``ranking.csv``: the
+documents ranked against the criteria, one row per document and criterion.
 
 Prints one summary line on stdout; the run log (``doc_intake.core.runlog``) goes
 to stderr, one line per document, by hash, never by file name.
 
-Exits 1 when a document failed, so the scheduler marks the run as failed and
-someone looks; ``needs_review`` is the queue working, and exits 0.
+Exits 1 when a document or its judgment failed, so the scheduler marks the
+run as failed and someone looks; ``needs_review`` is the queue working, and
+exits 0.
 
 Configuration is checked before the inbox is read (fail fast): an unpriced
 model, a missing key or an acceptance policy that cannot be used
 (``DOC_INTAKE_ACCEPTANCE_POLICY``, docs/ARCHITECTURE.md D22), such as one
-calibrated on another pack, stops the run before anything is paid for.
+calibrated on another pack, and criteria that name a field the pack does not
+have stop the run before anything is paid for.
 """
 
 import argparse
@@ -35,12 +40,14 @@ from doc_intake.core.config import Settings
 from doc_intake.core.extract import Pack
 from doc_intake.core.llm import LLMProvider
 from doc_intake.core.pricing import price_of
+from doc_intake.match import Criteria, load_criteria
 from doc_intake.packs.invoice import INVOICE
 from doc_intake.packs.receipt import RECEIPT
+from doc_intake.packs.solicitation import SOLICITATION
 from doc_intake.providers import make_provider
 from evals.recording import RecordingStore, ReplayProvider
 from scripts.logs import configure_run_log
-from scripts.packs import add_pack_argument
+from scripts.packs import UnknownPackError, add_pack_argument
 
 # Neither Google Drive nor Dropbox documents how it writes a synced file, so a
 # file is taken only once it has not changed for this long (own judgment).
@@ -72,10 +79,14 @@ def main(argv: list[str] | None = None) -> int:
 
     # One call per pack, not a lookup: each pack keeps its own schema type.
     match args.pack:
+        case RECEIPT.name:
+            return _run(RECEIPT, inbox, runs, settle=settle, replay=replay)
         case INVOICE.name:
             return _run(INVOICE, inbox, runs, settle=settle, replay=replay)
-        case _:
-            return _run(RECEIPT, inbox, runs, settle=settle, replay=replay)
+        case SOLICITATION.name:
+            return _run(SOLICITATION, inbox, runs, settle=settle, replay=replay)
+        case name:
+            raise UnknownPackError(name)
 
 
 def _run[S: BaseModel](
@@ -85,6 +96,7 @@ def _run[S: BaseModel](
     configure_run_log(settings.log_level)
     price_of(settings.model)
     acceptance = acceptance_of(settings, pack)
+    criteria = None if settings.criteria is None else load_criteria(settings.criteria, pack)
     provider: LLMProvider
     if replay is not None:
         provider = ReplayProvider(
@@ -104,6 +116,7 @@ def _run[S: BaseModel](
         pack,
         settle=timedelta(seconds=settle),
         acceptance=acceptance,
+        criteria=criteria,
     )
 
 
@@ -133,8 +146,9 @@ def process[S: BaseModel](
     *,
     settle: timedelta,
     acceptance: Acceptance | None = None,
+    criteria: Criteria | None = None,
 ) -> int:
-    """One run, its summary line on stdout, and the exit code (module docstring)."""
+    """One run, its summary lines on stdout, and the exit code (module docstring)."""
     report = run_inbox(
         inbox,
         runs,
@@ -146,6 +160,7 @@ def process[S: BaseModel](
         settle=settle,
         now=datetime.now(UTC),
         acceptance=acceptance,
+        criteria=criteria,
     )
     if report.folder is None:
         print("nothing ready in the inbox")
@@ -154,7 +169,9 @@ def process[S: BaseModel](
         f"{report.folder / 'results.csv'}: {report.documents} documents, "
         f"{report.needs_review} needs review, {report.failed} failed"
     )
-    return 1 if report.failed else 0
+    if criteria is not None:
+        print(f"{report.folder / 'ranking.csv'}: {report.failed_judgments} judgments failed")
+    return 1 if report.failed or report.failed_judgments else 0
 
 
 if __name__ == "__main__":

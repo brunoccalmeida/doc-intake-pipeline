@@ -109,14 +109,20 @@ def extract[S: BaseModel](
     *,
     max_retries: int = 2,
     accept_from_image: frozenset[str] = frozenset(),
+    engine_instructions: str = ENGINE_INSTRUCTIONS,
 ) -> ExtractionResult[S]:
-    """Fill ``pack.schema`` from ``document``; see the module docstring for the flow."""
+    """Fill ``pack.schema`` from ``document``; see the module docstring for the flow.
+
+    ``engine_instructions`` open the instructions, before the pack's: what the
+    model is asked to do with every field. The ranking's judge (``doc_intake.match``)
+    replaces them, and keeps the validation, retries and citation checks.
+    """
     if max_retries < 0:
         raise ValueError(f"max_retries must be 0 or more, got {max_retries}")
     unknown = sorted(accept_from_image - set(pack.schema.model_fields))
     if unknown:
         raise ValueError(f"accepted fields not in the schema: {', '.join(unknown)}")
-    instructions = _instructions(pack)
+    instructions = _instructions(pack, engine_instructions)
     images = _page_images(document)
     prompt = _document_prompt(document)
     errors: list[str] = []
@@ -151,7 +157,7 @@ def extract[S: BaseModel](
     return ExtractionResult[S](status="failed", errors=errors)
 
 
-def _instructions[S: BaseModel](pack: Pack[S]) -> str:
+def _instructions[S: BaseModel](pack: Pack[S], engine_instructions: str) -> str:
     # Field descriptions also live in the schema, but a provider may drop them
     # there (Anthropic's transform_schema drops a description beside a $ref).
     guide = "\n".join(
@@ -159,7 +165,7 @@ def _instructions[S: BaseModel](pack: Pack[S]) -> str:
         for name, info in pack.schema.model_fields.items()
         if info.description
     )
-    parts = [ENGINE_INSTRUCTIONS, pack.instructions]
+    parts = [engine_instructions, pack.instructions]
     if pack.printed:
         parts.append(f"Fields read as printed: {', '.join(sorted(pack.printed))}.")
     if guide:

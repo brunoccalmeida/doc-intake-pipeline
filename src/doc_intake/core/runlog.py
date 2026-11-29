@@ -27,7 +27,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field
 
-from doc_intake.core.extract import Pack, extract
+from doc_intake.core.extract import ENGINE_INSTRUCTIONS, Pack, extract
 from doc_intake.core.ingest import Document
 from doc_intake.core.llm import LLMProvider, LLMResponse, Metered
 from doc_intake.core.pricing import cost_usd
@@ -74,6 +74,7 @@ def extract_logged[S: BaseModel](
     provider_name: str,
     max_retries: int = 2,
     accept_from_image: frozenset[str] = frozenset(),
+    engine_instructions: str = ENGINE_INSTRUCTIONS,
     clock: Callable[[], float] = time.perf_counter,
 ) -> tuple[ExtractionResult[S], RunLogEntry]:
     """``extract`` the document, then log and return its entry.
@@ -107,7 +108,12 @@ def extract_logged[S: BaseModel](
     started = clock()
     try:
         result = extract(
-            document, pack, metered, max_retries=max_retries, accept_from_image=accept_from_image
+            document,
+            pack,
+            metered,
+            max_retries=max_retries,
+            accept_from_image=accept_from_image,
+            engine_instructions=engine_instructions,
         )
     except Exception as error:
         # A transport error after paid calls (an SDK out of retries, say): log

@@ -2,6 +2,7 @@
 
 import csv
 import json
+import logging
 import os
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -17,7 +18,10 @@ from doc_intake.batch import RunReport, ready_documents, run_inbox, spreadsheet_
 from doc_intake.core.config import Settings
 from doc_intake.core.ingest import Document, OcrDataMissingError, PageText
 from doc_intake.core.llm import LLMRequest, LLMResponse
+from doc_intake.core.runlog import RUN_LOGGER
+from doc_intake.match import RANKING_COLUMNS, load_criteria
 from doc_intake.packs.receipt import RECEIPT, Receipt
+from doc_intake.packs.solicitation import SOLICITATION, Solicitation
 
 NOW = datetime(2026, 11, 22, 15, 30, tzinfo=UTC)
 SETTLE = timedelta(seconds=60)
@@ -86,7 +90,7 @@ def null_field(reason: str = "not printed") -> dict[str, object]:
     return {"value": None, "citation": None, "reason": reason}
 
 
-def image_field(value: str, quote: str) -> dict[str, object]:
+def image_field(value: object, quote: str) -> dict[str, object]:
     # An image quote cannot be checked by code: it always goes to review (D12).
     citation = {"page": 1, "source": "image", "quote": quote}
     return {"value": value, "citation": citation, "reason": None}
@@ -468,3 +472,110 @@ def test_an_empty_field_sent_to_review_by_a_rule_keeps_the_models_reason(
         "needs_review",
         "fails rule amounts_add_up: net + tax + rounding must equal total; not printed",
     )
+
+
+# --- Ranking against criteria (#71) -------------------------------------------
+
+CRITERIA_EXAMPLE = Path("deploy/criteria.example.toml")
+# The example's mandatory fields, accepted from the image so they decide.
+NOTICE_ACCEPTANCE = Acceptance(
+    frozenset({"set_aside", "response_due_date"}), audit_rate=0.0, draw=lambda: 1.0
+)
+
+
+def notice_answer(set_aside: str) -> dict[str, object]:
+    fields: dict[str, object] = {name: null_field() for name in Solicitation.model_fields}
+    fields["set_aside"] = image_field(set_aside, set_aside)
+    fields["response_due_date"] = image_field("2026-12-28", "DUE 12/28/2026")
+    return fields
+
+
+JUDGMENT = {
+    "lab_furniture": image_field(5, "LAB CASEWORK"),
+    "single_delivery_site": null_field("no delivery terms"),
+}
+
+
+def run_notices(
+    tmp_path: Path, provider: ScriptedProvider, tessdata_dir: Path
+) -> tuple[Path, RunReport]:
+    inbox, runs = tmp_path / "inbox", tmp_path / "runs"
+    printed_page(inbox, "a-out.png", "UNRESTRICTED")
+    printed_page(inbox, "b-in.png", "LAB CASEWORK")
+    report = run_inbox(
+        inbox,
+        runs,
+        SOLICITATION,
+        provider,
+        tessdata_dir=tessdata_dir,
+        provider_name="claude",
+        max_retries=0,
+        settle=SETTLE,
+        now=NOW,
+        acceptance=NOTICE_ACCEPTANCE,
+        criteria=load_criteria(CRITERIA_EXAMPLE, SOLICITATION),
+    )
+    return folder_of(report), report
+
+
+def test_with_criteria_a_run_ranks_the_notices_and_judges_only_those_not_excluded(
+    tmp_path: Path, tessdata_dir: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    provider = ScriptedProvider([notice_answer("NONE"), notice_answer("SBA"), JUDGMENT])
+
+    with caplog.at_level(logging.INFO, logger=RUN_LOGGER):
+        folder, report = run_notices(tmp_path, provider, tessdata_dir)
+
+    # The excluded notice is never sent to the judge: nothing is paid for it.
+    assert provider.calls == 3
+    assert provider.seen[2].schema_name == "match"
+    # The judgment's cost is logged like an extraction's, by document hash.
+    packs = [json.loads(record.getMessage())["pack"] for record in caplog.records]
+    assert packs == ["solicitation", "solicitation", "match"]
+    assert report.documents == 2
+    with (folder / "ranking.csv").open(encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file)
+        rows = list(reader)
+    assert tuple(reader.fieldnames or ()) == RANKING_COLUMNS
+    assert [(r["rank"], r["file"], r["kind"], r["criterion"], r["verdict"]) for r in rows] == [
+        ("1", "b-in.png", "mandatory", "small_business_set_aside", "pass"),
+        ("1", "b-in.png", "mandatory", "time_to_respond", "pass"),
+        ("1", "b-in.png", "preference", "lab_furniture", "scored"),
+        ("1", "b-in.png", "preference", "single_delivery_site", "no_evidence"),
+        ("1", "b-in.png", "total", "", ""),
+        ("", "a-out.png", "mandatory", "small_business_set_aside", "fail"),
+        ("", "a-out.png", "mandatory", "time_to_respond", "pass"),
+        ("", "a-out.png", "total", "", ""),
+    ]
+    # A judge's quote read from the image goes to review, like any field (D12).
+    assert rows[2]["status"] == "needs_review"
+    assert rows[4]["score"] == "75.00"  # (3 * 1 + 1 * 0) / 4 * 100
+    assert rows[7]["note"] == "excluded by small_business_set_aside; not judged"
+
+
+def test_a_provider_error_while_judging_fails_that_judgment_and_keeps_the_run(
+    tmp_path: Path, tessdata_dir: Path
+) -> None:
+    provider = ScriptedProvider(
+        [notice_answer("SBP"), notice_answer("SBA"), ConnectionError("reset"), JUDGMENT]
+    )
+
+    folder, report = run_notices(tmp_path, provider, tessdata_dir)
+
+    assert provider.calls == 4
+    assert report.failed == 0  # both extractions succeeded and are moved
+    assert sorted(p.name for p in (folder / "documents").iterdir()) == ["a-out.png", "b-in.png"]
+    with (folder / "ranking.csv").open(encoding="utf-8-sig", newline="") as file:
+        totals = [r for r in csv.DictReader(file) if r["kind"] == "total"]
+    assert [(r["rank"], r["file"], r["score"], r["status"]) for r in totals] == [
+        # Its lab_furniture score cites the image, so the total is checked too.
+        ("1", "b-in.png", "75.00", "needs_review"),
+        ("2", "a-out.png", "", "needs_review"),
+    ]
+    assert totals[1]["note"] == "judgment failed: ConnectionError; not judged"
+
+
+def test_without_criteria_a_run_writes_no_ranking(tmp_path: Path, tessdata_dir: Path) -> None:
+    printed_page(tmp_path / "inbox", "a.png", "TOTAL 1.00")
+    _, _, report = run(tmp_path, ScriptedProvider([ALL_NULL]), tessdata_dir)
+    assert not (folder_of(report) / "ranking.csv").exists()
