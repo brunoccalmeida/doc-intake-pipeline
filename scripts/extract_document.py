@@ -35,10 +35,11 @@ from doc_intake.core.pricing import price_of
 from doc_intake.core.runlog import extract_logged, log_unreadable, new_run_id
 from doc_intake.packs.invoice import INVOICE
 from doc_intake.packs.receipt import RECEIPT
+from doc_intake.packs.solicitation import SOLICITATION
 from doc_intake.providers import make_provider
 from evals.recording import MissingRecordingError, RecordingProvider, RecordingStore, ReplayProvider
 from scripts.logs import configure_run_log
-from scripts.packs import add_pack_argument
+from scripts.packs import UnknownPackError, add_pack_argument
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -116,10 +117,14 @@ def main(argv: list[str] | None = None) -> int:
 
     # One call per pack, not a lookup: each pack keeps its own schema type.
     match args.pack:
+        case RECEIPT.name:
+            return run(RECEIPT, document)
         case INVOICE.name:
             return run(INVOICE, document)
-        case _:
-            return run(RECEIPT, document)
+        case SOLICITATION.name:
+            return run(SOLICITATION, document)
+        case name:
+            raise UnknownPackError(name)
 
 
 if __name__ == "__main__":

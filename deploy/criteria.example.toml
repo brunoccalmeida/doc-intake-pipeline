@@ -1,0 +1,30 @@
+# Criteria to rank contract notices read with --pack solicitation.
+# Point DOC_INTAKE_CRITERIA at a copy of this file, in the notices service's unit;
+# deploy/README.md explains each key.
+
+# Mandatory: checked in code on an extracted field. A notice that fails one is
+# excluded and not sent to the judge. A field the notice leaves empty, or one
+# still under review, keeps the notice, ranked below the ones that pass.
+
+[[mandatory]]
+name = "small_business_set_aside"
+field = "set_aside"
+one_of = ["SBA", "SBP"]  # SAM.gov set-aside codes: total or partial small business
+
+[[mandatory]]
+name = "time_to_respond"
+field = "response_due_date"
+min_days_ahead = 14  # responses due at least 14 days after the run's date (UTC)
+
+# Preferences: judged by the LLM on a 1-5 scale, each score citing the passage
+# it rests on. The weights set how much each one counts in the 0-100 total.
+
+[[preference]]
+name = "lab_furniture"
+criterion = "The requirement is for laboratory furniture or casework."
+weight = 3
+
+[[preference]]
+name = "single_delivery_site"
+criterion = "Everything is delivered to one site."
+weight = 1

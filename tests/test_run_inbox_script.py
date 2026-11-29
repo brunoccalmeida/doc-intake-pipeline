@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from doc_intake.acceptance import AcceptancePolicy, FieldEvidence
 from doc_intake.core.llm import LLMProvider
 from doc_intake.core.pricing import UnknownModelPriceError
+from doc_intake.match import CriteriaError
 from doc_intake.packs.invoice import Invoice
 from scripts import run_inbox
 from scripts.run_inbox import main
@@ -227,6 +228,72 @@ def test_a_receipt_policy_given_to_an_invoice_run_fails_naming_both_packs(
                 str(tmp_path / "runs"),
                 "--pack",
                 "invoice",
+                "--replay",
+                str(tmp_path),
+            ]
+        )
+
+
+SAM = Path("evals/golden/solicitation")
+SAM_NOTICES = ("026e6431f3e94c8a8689e823bcbd55c0.pdf", "08176ce588e647b5b2dccd8c5f350bc6.pdf")
+
+
+def test_a_solicitation_run_with_criteria_writes_the_ranking_and_exits_1_on_a_failed_judgment(
+    no_doc_intake_env: None,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    recorded_model(monkeypatch)
+    monkeypatch.setattr(run_inbox, "make_provider", unreachable_provider)
+    # A preference only: no date check, so the result does not depend on today.
+    criteria = tmp_path / "criteria.toml"
+    criteria.write_text(
+        '[[preference]]\nname = "furniture"\ncriterion = "Furniture."\nweight = 1\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("DOC_INTAKE_CRITERIA", str(criteria))
+    inbox, runs = tmp_path / "inbox", tmp_path / "runs"
+    inbox.mkdir()
+    for name in SAM_NOTICES:
+        shutil.copy(SAM / name, inbox / name)
+    replay = Path("evals/recordings/solicitation")
+
+    code = main(
+        [str(inbox), str(runs), "--pack", "solicitation", "--settle", "0", "--replay", str(replay)]
+    )
+
+    # The extractions replay; no judgment is recorded, so each one fails, and
+    # the run exits 1 for someone to look, as for a failed document.
+    assert code == 1
+    [folder] = list(runs.iterdir())
+    with (folder / "ranking.csv").open(encoding="utf-8-sig", newline="") as sheet:
+        totals = [row for row in csv.DictReader(sheet) if row["kind"] == "total"]
+    assert [(row["rank"], row["file"], row["standing"], row["note"]) for row in totals] == [
+        (str(i), name, "eligible", "judgment failed: MissingRecordingError; not judged")
+        for i, name in enumerate(SAM_NOTICES, start=1)
+    ]
+    out = capsys.readouterr().out.splitlines()
+    assert out[1] == f"{folder / 'ranking.csv'}: 2 judgments failed"
+
+
+def test_criteria_that_cannot_be_applied_fail_before_touching_the_inbox(
+    no_doc_intake_env: None, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    recorded_model(monkeypatch)
+    criteria = tmp_path / "criteria.toml"
+    criteria.write_text(
+        '[[mandatory]]\nname = "x"\nfield = "total"\none_of = ["1"]\n', encoding="utf-8"
+    )
+    monkeypatch.setenv("DOC_INTAKE_CRITERIA", str(criteria))
+    # The inbox does not exist: the criteria are what fails first.
+    with pytest.raises(CriteriaError, match="field total is not in the solicitation schema"):
+        main(
+            [
+                str(tmp_path / "inbox"),
+                str(tmp_path / "runs"),
+                "--pack",
+                "solicitation",
                 "--replay",
                 str(tmp_path),
             ]

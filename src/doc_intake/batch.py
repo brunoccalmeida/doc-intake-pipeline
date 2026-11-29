@@ -19,6 +19,12 @@ With an acceptance policy (``doc_intake.acceptance``, docs/ARCHITECTURE.md
 D22), values read from the image of an accepted field are accepted without
 review, except a random audit share sent back to the queue.
 
+With criteria (``doc_intake.match``, D28), the run also checks each extracted
+document against the mandatory criteria, judges the preferences of every
+document none of them excludes, and writes ``ranking.csv`` beside the results:
+one row per document and criterion, plus each document's total. A provider
+error while judging fails that judgment only; the extraction is kept.
+
 If a run stops before step 5, the files are still in the inbox and the next
 run processes them again: a document may be paid for twice, never lost
 (at-least-once).
@@ -39,9 +45,9 @@ import io
 import json
 import re
 import shutil
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -51,6 +57,7 @@ from doc_intake.core.extract import Pack
 from doc_intake.core.ingest import (
     IMAGE_SUFFIXES,
     PDF_SUFFIXES,
+    Document,
     IngestError,
     OcrDataMissingError,
     ingest,
@@ -58,8 +65,18 @@ from doc_intake.core.ingest import (
 )
 from doc_intake.core.llm import LLMProvider
 from doc_intake.core.pricing import UnknownModelPriceError
-from doc_intake.core.result import ExtractedField, ExtractionResult, is_field
+from doc_intake.core.result import ExtractedField, ExtractionResult, StrictModel, is_field
 from doc_intake.core.runlog import extract_logged, log_unreadable, new_run_id
+from doc_intake.match import (
+    JUDGE_INSTRUCTIONS,
+    RANKING_COLUMNS,
+    Criteria,
+    Notice,
+    check_mandatory,
+    judge_pack,
+    rank,
+    ranking_rows,
+)
 
 SUPPORTED_SUFFIXES = PDF_SUFFIXES | IMAGE_SUFFIXES
 RESULTS_NAME = "results.csv"
@@ -67,6 +84,7 @@ RESULTS_NAME = "results.csv"
 # reviewer edits results.csv in a spreadsheet, which may rewrite a value (a
 # date in the local format); doc_intake.review reads the suggestions from here.
 COPY_NAME = "results.jsonl"
+RANKING_NAME = "ranking.csv"
 DOCUMENTS_NAME = "documents"
 
 # What the reviewer fills, empty when written: an empty verdict means not
@@ -140,6 +158,8 @@ class RunReport:
     documents: int
     needs_review: int
     failed: int
+    # Documents whose judgment against the criteria failed (doc_intake.match).
+    failed_judgments: int = 0
 
 
 LEFT_FOR_NEXT_RUN = "left in the inbox for the next run"
@@ -154,6 +174,8 @@ class _Outcome[S: BaseModel]:
     # SHA-256 of the bytes that were extracted, to notice a file replaced
     # before it is moved; None when the file was not read.
     digest: str | None = None
+    # What was extracted, for the judge; None when nothing was.
+    document: Document | None = None
 
 
 def _left[S: BaseModel](pack: Pack[S], path: Path, note: str) -> _Outcome[S]:
@@ -173,6 +195,7 @@ def run_inbox[S: BaseModel](
     settle: timedelta,
     now: datetime,
     acceptance: Acceptance | None = None,
+    criteria: Criteria | None = None,
 ) -> RunReport:
     """Process the documents ready in ``inbox`` into a new folder under ``runs``.
 
@@ -189,7 +212,9 @@ def run_inbox[S: BaseModel](
     folder.mkdir()
     run_id = new_run_id()
     outcomes: list[_Outcome[S]] = []
+    judgments: dict[Path, ExtractionResult[StrictModel]] = {}
     try:
+        stop = False
         for path in documents:
             outcome, stop = _process(
                 path, pack, provider, tessdata_dir, provider_name, max_retries, run_id, acceptance
@@ -197,6 +222,17 @@ def run_inbox[S: BaseModel](
             outcomes.append(outcome)
             if stop:
                 break
+        if criteria is not None and criteria.preference:
+            judgments = _judge(
+                outcomes,
+                criteria,
+                provider,
+                provider_name=provider_name,
+                max_retries=max_retries,
+                run_id=run_id,
+                today=now.astimezone(UTC).date(),
+                stopped=stop,
+            )
     except BaseException:
         # An interrupt (Ctrl+C, systemctl stop): nothing written or moved, so
         # the next run starts from the same inbox.
@@ -205,7 +241,11 @@ def run_inbox[S: BaseModel](
 
     outcomes = [_unless_replaced(pack, outcome) for outcome in outcomes]
     _write_copy(folder / COPY_NAME, outcomes)
-    _write_csv(folder / RESULTS_NAME, outcomes)
+    _write_csv(folder / RESULTS_NAME, COLUMNS, (row for o in outcomes for row in _rows(o)))
+    if criteria is not None:
+        notices = [_notice(o, criteria, judgments, now) for o in outcomes]
+        ranked = rank(notices, criteria)
+        _write_csv(folder / RANKING_NAME, RANKING_COLUMNS, ranking_rows(ranked, criteria))
     moved = folder / DOCUMENTS_NAME
     moved.mkdir()
     for outcome in outcomes:
@@ -216,6 +256,7 @@ def run_inbox[S: BaseModel](
         documents=len(outcomes),
         needs_review=sum(o.result.status == "needs_review" for o in outcomes),
         failed=sum(o.result.status == "failed" for o in outcomes),
+        failed_judgments=sum(j.status == "failed" for j in judgments.values()),
     )
 
 
@@ -279,7 +320,80 @@ def _process[S: BaseModel](
         return _left(pack, path, f"{type(error).__name__}; {LEFT_FOR_NEXT_RUN}"), False
     if acceptance is not None:
         result = audit(result, acceptance.fields, rate=acceptance.audit_rate, draw=acceptance.draw)
-    return _Outcome(path, result, move=True, digest=document_id), False
+    return _Outcome(path, result, move=True, digest=document_id, document=document), False
+
+
+# Why a document was not judged, after the run had to stop (an unpriced model).
+NOT_JUDGED_STOPPED = "run stopped before judging: add the model's price, then run again"
+
+
+def _judge[S: BaseModel](
+    outcomes: list[_Outcome[S]],
+    criteria: Criteria,
+    provider: LLMProvider,
+    *,
+    provider_name: str,
+    max_retries: int,
+    run_id: str,
+    today: date,
+    stopped: bool,
+) -> dict[Path, ExtractionResult[StrictModel]]:
+    """Judge every extracted document no mandatory criterion excludes, by path.
+
+    Mandatory checks run first, in code: an excluded document costs no call.
+    A provider error fails that judgment only, by the error's class (its
+    message may quote the document); an unpriced model stops the judging.
+    """
+    pack = judge_pack(criteria)
+    judgments: dict[Path, ExtractionResult[StrictModel]] = {}
+    for outcome in outcomes:
+        result, document = outcome.result, outcome.document
+        if result.fields is None or document is None or outcome.digest is None:
+            continue
+        checks = check_mandatory(result, criteria, today=today)
+        if any(check.verdict == "fail" for check in checks):
+            continue
+        if stopped:
+            judgments[outcome.path] = _failed_judgment(NOT_JUDGED_STOPPED)
+            continue
+        try:
+            judgments[outcome.path], _ = extract_logged(
+                document,
+                pack,
+                provider,
+                document_id=outcome.digest,
+                run_id=run_id,
+                provider_name=provider_name,
+                max_retries=max_retries,
+                engine_instructions=JUDGE_INSTRUCTIONS,
+            )
+        except UnknownModelPriceError:
+            stopped = True
+            judgments[outcome.path] = _failed_judgment(NOT_JUDGED_STOPPED)
+        except Exception as error:
+            judgments[outcome.path] = _failed_judgment(f"{type(error).__name__}; not judged")
+    return judgments
+
+
+def _failed_judgment(note: str) -> ExtractionResult[StrictModel]:
+    return ExtractionResult[StrictModel](status="failed", errors=[note])
+
+
+def _notice[S: BaseModel](
+    outcome: _Outcome[S],
+    criteria: Criteria,
+    judgments: dict[Path, ExtractionResult[StrictModel]],
+    now: datetime,
+) -> Notice:
+    result = outcome.result
+    today = now.astimezone(UTC).date()
+    checks = () if result.fields is None else check_mandatory(result, criteria, today=today)
+    return Notice(
+        file=outcome.path.name,
+        extracted=result.fields is not None,
+        checks=checks,
+        judgment=judgments.get(outcome.path) if result.fields is not None else None,
+    )
 
 
 def _unless_replaced[S: BaseModel](pack: Pack[S], outcome: _Outcome[S]) -> _Outcome[S]:
@@ -342,16 +456,15 @@ def _write_copy[S: BaseModel](path: Path, outcomes: list[_Outcome[S]]) -> None:
     _write_atomically(path, "".join(line + "\n" for line in lines), encoding="utf-8")
 
 
-def _write_csv[S: BaseModel](path: Path, outcomes: list[_Outcome[S]]) -> None:
+def _write_csv(path: Path, columns: tuple[str, ...], rows: Iterable[dict[str, str]]) -> None:
     buffer = io.StringIO(newline="")
     # Every cell quoted: OWASP's other half of the defence. A spreadsheet that
     # splits on ";" (Excel in pt-BR or de-DE) would otherwise start a new cell
     # inside "x;=HYPERLINK(...)", past the guard on the first character.
-    writer = csv.DictWriter(buffer, fieldnames=COLUMNS, restval="", quoting=csv.QUOTE_ALL)
+    writer = csv.DictWriter(buffer, fieldnames=columns, restval="", quoting=csv.QUOTE_ALL)
     writer.writeheader()
-    for outcome in outcomes:
-        for row in _rows(outcome):
-            writer.writerow({key: spreadsheet_safe(value) for key, value in row.items()})
+    for row in rows:
+        writer.writerow({key: spreadsheet_safe(value) for key, value in row.items()})
     # utf-8-sig writes the BOM Excel needs to open the file as UTF-8.
     _write_atomically(path, buffer.getvalue(), encoding="utf-8-sig")
 
